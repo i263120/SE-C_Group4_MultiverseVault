@@ -313,7 +313,6 @@
     var removePromoBtn = document.getElementById('remove-promo-btn');
 
     var clearCartBtn = document.getElementById('clear-cart-btn');
-    var loadSampleBtn = document.getElementById('load-sample-cart-btn');
     var checkoutBtn = document.getElementById('proceed-checkout-btn');
 
     function setPromoFeedback(message, isError) {
@@ -513,14 +512,6 @@
       });
     }
 
-    if (loadSampleBtn) {
-      loadSampleBtn.addEventListener('click', function () {
-        saveCart(SAMPLE_CART_ITEMS);
-        setPromoFeedback('', false);
-        renderCart();
-      });
-    }
-
     renderCart();
   }
 
@@ -553,7 +544,6 @@
     var codNotePanel = document.getElementById('payment-cod-note');
     var formAlertEl = document.getElementById('checkout-form-alert');
 
-    var loadSampleBtn = document.getElementById('checkout-load-sample-btn');
     var cardNumberInput = document.getElementById('card-number');
     var cardExpiryInput = document.getElementById('card-expiry');
 
@@ -908,13 +898,6 @@
           promoInput.value = '';
           renderCheckoutSummary();
         }
-      });
-    }
-
-    if (loadSampleBtn) {
-      loadSampleBtn.addEventListener('click', function () {
-        saveCart(SAMPLE_CART_ITEMS);
-        renderCheckoutSummary();
       });
     }
 
