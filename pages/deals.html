@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Deals of the Week — Save big on comics, manga, and illustrated editions at Multiverse Vault. Exclusive discount codes and price drops every week.">
+  <meta name="keywords" content="comic book deals, manga discounts, webtoon sale, illustrated edition offers, Multiverse Vault deals, discount codes">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:title" content="Deals of the Week | Multiverse Vault">
+  <meta property="og:description" content="Save big on comics, manga, and illustrated editions. Exclusive discount codes and weekly price drops at Multiverse Vault.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Multiverse Vault">
+
+  <title>Deals of the Week | Multiverse Vault</title>
+
+  <!-- Google Fonts (Cinzel + Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Stylesheets (Subpage Relative Paths: ../) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <!-- Page 6 Deals Stylesheet -->
+  <link rel="stylesheet" href="../css/deals.css">
+</head>
+<body>
+
+  <!-- ==================== SHARED HEADER (SUBPAGE) ==================== -->
+  <header class="site-header">
+    <div class="mv-container navbar">
+      <!-- Brand / Logo Link -->
+      <a href="../index.html" class="brand" aria-label="Multiverse Vault — Return to Homepage">
+        <img src="../images/logo-crest.svg" alt="" class="brand-logo-img" width="40" height="40" aria-hidden="true">
+        <span class="brand-text">
+          <span class="brand-name">Multiverse Vault</span>
+          <span class="brand-tagline">Read. Collect. Belong.</span>
+        </span>
+      </a>
+
+      <!-- Mobile Nav Toggle -->
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav id="nav-menu" class="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="explore.html" class="nav-link">Explore</a></li>
+          <li><a href="new-releases.html" class="nav-link">New Releases</a></li>
+          <li><a href="deals.html" class="nav-link active" aria-current="page">Deals</a></li>
+          <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+        </ul>
+
+        <!-- User Actions: Library, Wishlist, Cart, Login -->
+        <div class="nav-actions" role="group" aria-label="User account and cart actions">
+          <a href="my-library.html" class="nav-action-link" aria-label="My Library — view your saved books">My Library</a>
+          <a href="wishlist.html" class="nav-action-link" aria-label="Wishlist — view your saved wishlist">Wishlist</a>
+          <a href="cart.html" class="nav-action-link" aria-label="Shopping Cart">
+            Cart <span id="nav-cart-count" class="cart-count" aria-hidden="true">0</span>
+          </a>
+          <a href="login.html" class="btn btn-outline btn-sm" aria-label="Login to your Vault account">Login</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== DEALS CONTENT ==================== -->
+  <main>
+
+    <!-- 1. Hero Section -->
+    <section class="deals-hero" aria-labelledby="deals-heading">
+      <div class="mv-container deals-hero-inner">
+        <div class="deals-hero-text">
+          <span class="mv-badge mv-badge-gold deals-save-badge">Save big!</span>
+          <h1 id="deals-heading" class="deals-hero-title">Deals of the Week</h1>
+          <p class="deals-hero-subtitle">Codes and price drops</p>
+          <p class="deals-hero-intro">
+            Unlock exclusive discount codes and snag the finest comics, manga volumes,
+            and illustrated editions at vault-breaking prices — this week only.
+          </p>
+        </div>
+        <div class="deals-hero-deco" aria-hidden="true">
+          <span class="deals-hero-pct">20<span class="deals-hero-pct-sign">%</span></span>
+          <span class="deals-hero-pct-label">OFF</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Discount Codes Section -->
+    <section class="mv-section deals-codes-section" aria-labelledby="codes-heading">
+      <div class="mv-container">
+        <!-- Section Header -->
+        <div class="mv-section-header">
+          <span class="mv-badge mv-badge-outline">Exclusive Vault Codes</span>
+          <h2 id="codes-heading" class="deals-section-title">Discount Codes</h2>
+          <p class="deals-section-subtitle">Click "Copy code" and paste at checkout to redeem your discount.</p>
+        </div>
+
+        <!-- 3-Card Discount Code Row -->
+        <div class="deals-codes-grid" role="list" aria-label="Available discount codes">
+
+          <!-- Code Card 1: MANGA10 -->
+          <article class="deals-code-card" role="listitem" aria-label="Discount code MANGA10 — 10% off Manga">
+            <div class="deals-code-icon" aria-hidden="true">🎌</div>
+            <div class="deals-code-info">
+              <span class="deals-code-label">10% off Manga</span>
+              <span class="deals-code-value" id="code-manga10">MANGA10</span>
+            </div>
+            <button
+              type="button"
+              class="btn btn-gold btn-sm deals-copy-btn"
+              data-code="MANGA10"
+              aria-label="Copy discount code MANGA10 for 10% off Manga"
+            >Copy code</button>
+          </article>
+
+          <!-- Code Card 2: FREESHIP -->
+          <article class="deals-code-card deals-code-card--accent" role="listitem" aria-label="Discount code FREESHIP — Free delivery">
+            <div class="deals-code-icon" aria-hidden="true">📦</div>
+            <div class="deals-code-info">
+              <span class="deals-code-label">Free delivery</span>
+              <span class="deals-code-value" id="code-freeship">FREESHIP</span>
+            </div>
+            <button
+              type="button"
+              class="btn btn-gold btn-sm deals-copy-btn"
+              data-code="FREESHIP"
+              aria-label="Copy discount code FREESHIP for free delivery"
+            >Copy code</button>
+          </article>
+
+          <!-- Code Card 3: NOVEL15 -->
+          <article class="deals-code-card" role="listitem" aria-label="Discount code NOVEL15 — 15% off Novels">
+            <div class="deals-code-icon" aria-hidden="true">📖</div>
+            <div class="deals-code-info">
+              <span class="deals-code-label">15% off Novels</span>
+              <span class="deals-code-value" id="code-novel15">NOVEL15</span>
+            </div>
+            <button
+              type="button"
+              class="btn btn-gold btn-sm deals-copy-btn"
+              data-code="NOVEL15"
+              aria-label="Copy discount code NOVEL15 for 15% off Novels"
+            >Copy code</button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Price Drops Grid -->
+    <section class="mv-section deals-price-drops-section" aria-labelledby="price-drops-heading">
+      <div class="mv-container">
+        <!-- Section Header -->
+        <div class="mv-section-header">
+          <span class="mv-badge mv-badge-outline">Limited Time</span>
+          <h2 id="price-drops-heading" class="deals-section-title">Price Drops</h2>
+          <p class="deals-section-subtitle">Hand-picked editions at vault-shattering prices. Grab them before they're gone.</p>
+        </div>
+
+        <!-- 4-Column Product Grid -->
+        <div class="deals-drops-grid" aria-label="Price drop deals">
+
+          <!-- Deal Card 1: Neon Ronin -->
+          <article class="deals-product-card" aria-label="Neon Ronin — 20% off, now $13.20">
+            <div class="deals-product-cover-wrap">
+              <img
+                src="../images/cover-eclipse-ronin-v3.svg"
+                alt="Neon Ronin comic book cover — a neon-lit ronin warrior against a cyberpunk cityscape"
+                class="deals-product-cover"
+                width="200"
+                height="280"
+                loading="lazy"
+              >
+              <span class="deals-discount-badge" aria-label="20 percent off">20% OFF</span>
+            </div>
+            <div class="deals-product-info">
+              <h3 class="deals-product-title">Neon Ronin</h3>
+              <div class="deals-product-pricing">
+                <span class="deals-price-original" aria-label="Original price $16.50">
+                  <del>$16.50</del>
+                </span>
+                <span class="deals-price-sale" aria-label="Sale price $13.20">$13.20</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn-gold btn-sm deals-buy-btn"
+                data-title="Neon Ronin"
+                data-price="13.20"
+                data-cover="../images/cover-eclipse-ronin-v3.svg"
+                aria-label="Add Neon Ronin to cart — $13.20"
+              >Buy Print</button>
+            </div>
+          </article>
+
+          <!-- Deal Card 2: Noon Courier -->
+          <article class="deals-product-card" aria-label="Noon Courier — 20% off, now $10.80">
+            <div class="deals-product-cover-wrap">
+              <img
+                src="../images/cover-void-courier-v2.svg"
+                alt="Noon Courier manga cover — a lone courier racing through sun-scorched desert ruins"
+                class="deals-product-cover"
+                width="200"
+                height="280"
+                loading="lazy"
+              >
+              <span class="deals-discount-badge" aria-label="20 percent off">20% OFF</span>
+            </div>
+            <div class="deals-product-info">
+              <h3 class="deals-product-title">Noon Courier</h3>
+              <div class="deals-product-pricing">
+                <span class="deals-price-original" aria-label="Original price $13.50">
+                  <del>$13.50</del>
+                </span>
+                <span class="deals-price-sale" aria-label="Sale price $10.80">$10.80</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn-gold btn-sm deals-buy-btn"
+                data-title="Noon Courier"
+                data-price="10.80"
+                data-cover="../images/cover-void-courier-v2.svg"
+                aria-label="Add Noon Courier to cart — $10.80"
+              >Buy Print</button>
+            </div>
+          </article>
+
+          <!-- Deal Card 3: Ember & Ash -->
+          <article class="deals-product-card" aria-label="Ember and Ash — 20% off, now $12.00">
+            <div class="deals-product-cover-wrap">
+              <img
+                src="../images/cover-ashen-pagoda-v12.svg"
+                alt="Ember and Ash illustrated novel cover — smoldering pagoda silhouetted against a crimson ash sky"
+                class="deals-product-cover"
+                width="200"
+                height="280"
+                loading="lazy"
+              >
+              <span class="deals-discount-badge" aria-label="20 percent off">20% OFF</span>
+            </div>
+            <div class="deals-product-info">
+              <h3 class="deals-product-title">Ember &amp; Ash</h3>
+              <div class="deals-product-pricing">
+                <span class="deals-price-original" aria-label="Original price $15.00">
+                  <del>$15.00</del>
+                </span>
+                <span class="deals-price-sale" aria-label="Sale price $12.00">$12.00</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn-gold btn-sm deals-buy-btn"
+                data-title="Ember &amp; Ash"
+                data-price="12.00"
+                data-cover="../images/cover-ashen-pagoda-v12.svg"
+                aria-label="Add Ember and Ash to cart — $12.00"
+              >Buy Print</button>
+            </div>
+          </article>
+
+          <!-- Deal Card 4: Iron Orchard -->
+          <article class="deals-product-card" aria-label="Iron Orchard — 20% off, now $18.40">
+            <div class="deals-product-cover-wrap">
+              <img
+                src="../images/cover-obsidian-vault-01.svg"
+                alt="Iron Orchard comic cover — towering obsidian fortress overgrown with metallic vines in a twilight wasteland"
+                class="deals-product-cover"
+                width="200"
+                height="280"
+                loading="lazy"
+              >
+              <span class="deals-discount-badge" aria-label="20 percent off">20% OFF</span>
+            </div>
+            <div class="deals-product-info">
+              <h3 class="deals-product-title">Iron Orchard</h3>
+              <div class="deals-product-pricing">
+                <span class="deals-price-original" aria-label="Original price $23.00">
+                  <del>$23.00</del>
+                </span>
+                <span class="deals-price-sale" aria-label="Sale price $18.40">$18.40</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn-gold btn-sm deals-buy-btn"
+                data-title="Iron Orchard"
+                data-price="18.40"
+                data-cover="../images/cover-obsidian-vault-01.svg"
+                aria-label="Add Iron Orchard to cart — $18.40"
+              >Buy Print</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="deals-toast" class="deals-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ==================== SHARED FOOTER (SUBPAGE) ==================== -->
+  <footer class="site-footer">
+    <div class="mv-container">
+      <div class="footer-grid">
+        <!-- Footer Brand -->
+        <div class="footer-brand">
+          <a href="../index.html" class="brand">
+            <img src="../images/logo-crest.svg" alt="" class="brand-logo-img" width="40" height="40" aria-hidden="true">
+            <span class="brand-text">
+              <span class="brand-name">Multiverse Vault</span>
+              <span class="brand-tagline">Read. Collect. Belong.</span>
+            </span>
+          </a>
+          <p>
+            A fantasy-inspired haven for comic books, manga volumes, and collector's illustrated editions.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Discover</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="explore.html">Explore Catalog</a></li>
+            <li><a href="new-releases.html">New Releases</a></li>
+            <li><a href="deals.html">Vault Deals</a></li>
+            <li><a href="reviews.html">Reader Reviews</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Your Vault</h3>
+          <ul class="footer-links">
+            <li><a href="my-library.html">My Library</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="reader.html">Digital Reader</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="login.html">Sign In</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Guild &amp; Support</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact &amp; FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <span>&copy; <span id="footer-year">2026</span> Multiverse Vault. All rights reserved.</span>
+        <span>Read. Collect. Belong.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Script (Subpage Relative Path: ../) -->
+  <script src="../js/main.js"></script>
+  <!-- Page 6 Deals Script -->
+  <script src="../js/deals.js"></script>
+
+</body>
+</html>
