@@ -1,88 +1,98 @@
-# **# Multiverse Vault**
+# Multiverse Vault
 
-# 
+**Tagline:** *Read. Collect. Belong.*
 
-# Theme # 18: Comic and Manga Bookstore
+A fantasy-inspired comic, manga, and illustrated bookstore built with **HTML5, CSS3, and vanilla JavaScript** for our IICT Group Project (SE-C Group 4).
 
-# 
+---
 
-# Live Website:
+## Project Structure
 
-# 
+```text
+SE-C_Group4_MultiverseVault/
+├── index.html                  # Home page (root)
+├── pages/                      # All 14 subpages
+│   ├── about.html
+│   ├── book-details.html
+│   ├── cart.html
+│   ├── checkout.html
+│   ├── contact.html
+│   ├── deals.html
+│   ├── explore.html
+│   ├── login.html
+│   ├── my-library.html
+│   ├── new-releases.html
+│   ├── order-confirmation.html
+│   ├── reader.html
+│   ├── reviews.html
+│   └── wishlist.html
+├── css/
+│   ├── style.css               # Shared design tokens, typography, header, footer, components
+│   └── responsive.css          # Tablet and mobile breakpoints
+├── js/
+│   ├── main.js                 # Shared mobile menu toggle, active nav highlight, cart badge
+│   ├── products.js             # Book/comic catalog data & helpers (team-owned)
+│   └── cart.js                 # Cart & checkout logic (team-owned)
+├── images/                     # Covers, banners, and UI assets
+├── docs/
+│   ├── template-root.html      # Starter HTML template for index.html
+│   ├── template-page.html      # Starter HTML template for pages/*.html
+│   ├── ai-logs/
+│   ├── feedback-photos/
+│   └── prototype-photos/
+└── README.md
+```
 
-# Google Form:
+---
 
-# https://docs.google.com/forms/d/e/1FAIpQLSdAK77dd1OgiEjoHuhxfcuJMhKBffrf1R1F5BSo7j9mdUjO5A/viewform?usp=sharing\&ouid=112547806247367289906
+## Team Page Allocation (15 Pages)
 
-# 
+| Member | Page 1 | Page 2 | Page 3 |
+| :--- | :--- | :--- | :--- |
+| **Rohab** | `index.html` (Home) | `pages/explore.html` (Explore) | `pages/book-details.html` (Book Details) |
+| **Hania** | `pages/reader.html` (Reader) | `pages/about.html` (About Us) | `pages/contact.html` (Contact & FAQ) |
+| **Raja Murtaza** | `pages/login.html` (Login) | `pages/wishlist.html` (Wishlist) | `pages/my-library.html` (My Library) |
+| **Mutayyab** | `pages/new-releases.html` (New Releases) | `pages/reviews.html` (Reviews) | `pages/deals.html` (Deals) |
+| **Rayyan** | `pages/cart.html` (Cart) | `pages/checkout.html` (Checkout) | `pages/order-confirmation.html` (Order Confirmation) |
 
-# \## Feature Table
+---
 
-# 
+## How to Start Your Allocated Pages
 
-# | Feature | Category | Page | Member |
+1. **Create or switch to your own branch** from `main` before editing:
+   ```bash
+   git checkout main
+   git pull origin main
+   git checkout -b your-name-pages
+   ```
+2. **Copy the starter template** into each of your 3 assigned files:
+   - For `index.html`: copy `docs/template-root.html`
+   - For any file inside `pages/`: copy `docs/template-page.html`
+3. **Only edit your own allocated pages** so teammates do not get merge conflicts.
+4. **Do not rename or break shared header/footer IDs** (`#nav-toggle`, `#nav-menu`, `#nav-cart-count`, `#footer-year`).
 
-# | --- | --- | --- | --- |
+---
 
-# | Homepage, website introduction and navigation | Navigation | Home | Rohab |
+## Relative Link Conventions
 
-# | Browse physical comics and manga | Book Discovery | Explore | Rohab |
+Because `index.html` is at the root and all other 14 pages live inside `pages/`, follow these exact paths:
 
-# | View book details, ratings, prices, wishlist and cart options | Book Information | Book Details | Rohab |
+| Target | From `index.html` (Root) | From `pages/*.html` (Subpages) |
+| :--- | :--- | :--- |
+| Shared CSS | `css/style.css`, `css/responsive.css` | `../css/style.css`, `../css/responsive.css` |
+| Shared JS | `js/main.js` | `../js/main.js` |
+| Images | `images/cover.jpg` | `../images/cover.jpg` |
+| Home Page | `index.html` | `../index.html` |
+| Any Subpage | `pages/explore.html` | `explore.html` |
 
+---
 
+## Shared Design Tokens & Helper Classes (`css/style.css`)
 
-# | Digital book reader | Digital Reading | Reader | Hania |
+- **Palette Variables**: `--bg-vault` (`#120b1e`), `--bg-surface` (`#1b112c`), `--bg-elevated` (`#25183c`), `--gold-primary` (`#d4af37`), `--gold-light` (`#ebd074`), `--text-cream` (`#f5efe0`), `--text-muted` (`#c4b7d4`)
+- **Fonts**: `--font-heading` (`Cinzel`), `--font-body` (`Plus Jakarta Sans`)
+- **Layout**: `.mv-container`, `.mv-section`, `.mv-section-header`, `.mv-grid-2`, `.mv-grid-3`, `.mv-grid-4`, `.mv-divider`
+- **Components**: `.btn`, `.btn-gold`, `.btn-outline`, `.btn-ghost`, `.btn-sm`, `.btn-lg`, `.mv-card`, `.mv-card-body`, `.mv-badge`, `.mv-badge-gold`, `.mv-badge-deal`
+- **Forms**: `.mv-form-group`, `.mv-label`, `.mv-input`, `.mv-select`, `.mv-textarea`
 
-# | Website information and introduction | Information | About Us | Hania |
-
-# | Contact information and FAQs | Customer Support | Contact \& FAQ | Hania |
-
-
-
-# | User login | Authentication | Login | Raja Murtaza |
-
-# | Save and manage favourite books | Personalization | Wishlist | Raja Murtaza |
-
-# | Personal book collection | Library Management | My Library | Raja Murtaza |
-
-
-
-# | Recently released comics and manga | Book Discovery | New Releases | Mutayyab |
-
-# | Book reviews and ratings | User Engagement | Reviews | Mutayyab |
-
-# | Special offers and discounts | Promotions | Deals | Mutayyab |
-
-
-
-# | View and manage selected items | Shopping | Cart | Rayyan |
-
-# | Complete purchases | Order Processing | Checkout | Rayyan |
-
-# | Order summary and confirmation | Order Management | Order Confirmation | Rayyan |
-
-&#x20;
-
-
-
-# 
-
-# \## Contribution Table
-
-# 
-
-# | Name | Roll Number | Pages Built | Features Built |
-
-# | --- | --- | --- | --- |
-
-# | Rohab | 26i-3120 | Home, Explore, Book Details | Repository setup, homepage design, physical book catalog and book details with action buttons |
-
-# | Hania | 26i-3116 | Reader, About Us, Contact \& FAQ | Digital reading functionality, about section and contact information |
-
-# | Raja Murtaza | 26i-3144 | Login, Wishlist, My Library | User authentication, wishlist management and library management |
-
-# | Mutayyab | 26i-3146 | New Releases, Reviews, Deals | New releases display, review and rating features, and deals section |
-
-# | Rayyan | 26i-3292 | Cart, Checkout, Order Confirmation | Cart management, checkout functionality and order confirmation |
-
+If a page needs custom layout styles, add a dedicated section at the bottom of `css/style.css` (or a page-specific stylesheet if approved by the team lead) and reuse the `:root` variables above.
