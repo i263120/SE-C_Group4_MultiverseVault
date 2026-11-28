@@ -50,10 +50,42 @@
       padding: var(--space-5) 0;
     }
 
+    /* ── Requirement 3 & 4: equal heights + consistent spacing ── */
+    .about-pillars-section .mv-grid-3 {
+      align-items: stretch;        /* all cells stretch to tallest card */
+    }
+
+    /* ── Requirement 1 & 2: interactive cards with smooth hover transitions ── */
     .pillar-card {
       display: flex;
       flex-direction: column;
       height: 100%;
+      /* Smooth all transitioning properties */
+      transition:
+        transform 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease,
+        background-color 0.28s ease;
+    }
+
+    /* Lift + deepen glow on hover */
+    .pillar-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-primary);
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.45),
+        0 0 18px rgba(212, 175, 55, 0.25);
+      background-color: var(--bg-elevated);
+    }
+
+    /* ── Requirement 8: keyboard focus indicator ── */
+    .pillar-card:focus-visible {
+      outline: 2px solid var(--gold-primary);
+      outline-offset: 4px;
+      border-color: var(--gold-primary);
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.45),
+        0 0 18px rgba(212, 175, 55, 0.25);
     }
 
     .pillar-card .mv-card-body {
@@ -63,6 +95,7 @@
       height: 100%;
     }
 
+    /* ── Icon: smooth colour + background transition on card hover ── */
     .pillar-icon {
       display: inline-flex;
       align-items: center;
@@ -74,6 +107,17 @@
       border: 1px solid var(--border-gold);
       color: var(--gold-light);
       flex-shrink: 0;
+      transition:
+        background-color 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
+    }
+
+    .pillar-card:hover .pillar-icon,
+    .pillar-card:focus-visible .pillar-icon {
+      background-color: rgba(212, 175, 55, 0.28);
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
     }
 
     .pillar-icon svg {
@@ -86,15 +130,34 @@
       stroke-linejoin: round;
     }
 
+    /* ── Title: subtle warm glow on hover ── */
     .pillar-title {
       font-size: var(--fs-lg);
       color: var(--gold-light);
       margin-bottom: 0;
+      transition: color 0.28s ease;
+    }
+
+    .pillar-card:hover .pillar-title,
+    .pillar-card:focus-visible .pillar-title {
+      color: var(--gold-primary);
     }
 
     .pillar-desc {
       font-size: var(--fs-sm);
       line-height: 1.65;
+    }
+
+    /* Respect reduced-motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      .pillar-card,
+      .pillar-icon,
+      .pillar-title {
+        transition: none;
+      }
+      .pillar-card:hover {
+        transform: none;
+      }
     }
 
     /* 3. Horizontal Information Strip */
@@ -156,7 +219,24 @@
       flex-wrap: wrap;
     }
 
-    /* Responsive Adjustments */
+    /* ── Requirement 4: Responsive Adjustments ── */
+
+    /* Desktop: 3 columns (default from .mv-grid-3) */
+
+    /* Tablet: stack all 3 cards to single column for even presentation */
+    @media (max-width: 900px) {
+      .about-pillars-section .mv-grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .pillar-card {
+        max-width: 540px;
+        margin-left: auto;
+        margin-right: auto;
+        width: 100%;
+      }
+    }
+
     @media (max-width: 1024px) {
       .about-info-strip {
         flex-direction: column;
@@ -197,6 +277,10 @@
 
       .strip-actions .btn {
         width: 100%;
+      }
+
+      .pillar-card {
+        max-width: 100%;
       }
     }
   </style>
@@ -270,7 +354,7 @@
       <div class="mv-container">
         <div class="mv-grid-3">
           <!-- Card 1: Read Before You Buy -->
-          <article class="mv-card pillar-card">
+          <article class="mv-card pillar-card" tabindex="0" aria-label="Feature: Read Before You Buy">
             <div class="mv-card-body">
               <span class="pillar-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -287,7 +371,7 @@
           </article>
 
           <!-- Card 2: Print Care -->
-          <article class="mv-card pillar-card">
+          <article class="mv-card pillar-card" tabindex="0" aria-label="Feature: Print Care">
             <div class="mv-card-body">
               <span class="pillar-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -306,7 +390,7 @@
           </article>
 
           <!-- Card 3: Original Works Only -->
-          <article class="mv-card pillar-card">
+          <article class="mv-card pillar-card" tabindex="0" aria-label="Feature: Original Works Only">
             <div class="mv-card-body">
               <span class="pillar-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -346,8 +430,8 @@
           </div>
 
           <div class="strip-actions">
-            <a href="explore.html" class="btn btn-gold">Explore</a>
-            <a href="contact.html" class="btn btn-outline">Contact Support</a>
+            <a href="explore.html" class="btn btn-gold" aria-label="Explore the Multiverse Vault catalogue">Explore</a>
+            <a href="contact.html" class="btn btn-outline" aria-label="Go to Contact and FAQ support page">Contact Support</a>
           </div>
         </div>
       </div>
