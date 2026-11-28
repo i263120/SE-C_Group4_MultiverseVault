@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Multiverse Vault Reader Support — Browse Frequently Asked Questions or submit a support query.">
+  <title>Contact &amp; FAQ | Multiverse Vault</title>
+  <link rel="icon" type="image/jpeg" href="../images/logo.jpg">
+
+  <!-- Google Fonts (Cinzel + Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Stylesheets (Subpage Relative Paths: ../) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <!-- Contact & FAQ Page Layout Styles (Uses shared CSS variables from css/style.css) -->
+  <style>
+    /* 1. Page Introduction Section */
+    .support-hero {
+      padding: var(--space-5) 0 var(--space-4);
+      border-bottom: 1px solid var(--border-gold);
+      background:
+        radial-gradient(circle at 16% 22%, rgba(212, 175, 55, 0.1), transparent 45%),
+        radial-gradient(circle at 84% 30%, rgba(92, 52, 150, 0.3), transparent 55%);
+    }
+
+    .support-eyebrow {
+      margin-bottom: var(--space-2);
+    }
+
+    .support-title {
+      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+      color: var(--text-cream);
+      line-height: 1.15;
+    }
+
+    /* 2. Two-Column Main Layout */
+    .support-main {
+      padding: var(--space-5) 0 var(--space-6);
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: var(--space-4);
+      align-items: start;
+    }
+
+    .support-column-title {
+      font-size: var(--fs-2xl);
+      color: var(--text-cream);
+      margin-bottom: var(--space-3);
+    }
+
+    /* Left Column: FAQ Search & Accordions */
+    .faq-search-wrap {
+      position: relative;
+      margin-bottom: var(--space-3);
+    }
+
+    .faq-search-icon {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--gold-light);
+      pointer-events: none;
+    }
+
+    .faq-search-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .faq-search-input {
+      padding-left: 2.6rem;
+      background-color: var(--bg-surface);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .faq-category {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .faq-category.is-open {
+      border-color: var(--border-gold-strong);
+      box-shadow: var(--shadow-card), var(--shadow-gold);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: 1.05rem var(--space-3);
+      text-align: left;
+      font-family: var(--font-heading);
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.03em;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .faq-trigger:hover {
+      background-color: rgba(37, 24, 60, 0.75);
+      color: var(--text-cream);
+    }
+
+    .faq-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      color: var(--gold-primary);
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+
+    .faq-arrow svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .faq-trigger[aria-expanded="true"] .faq-arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-panel {
+      padding: 0 var(--space-3) var(--space-3);
+      border-top: 1px solid var(--border-gold);
+      background-color: rgba(18, 11, 30, 0.45);
+    }
+
+    .faq-panel[hidden] {
+      display: none;
+    }
+
+    .faq-item {
+      padding-top: var(--space-2);
+      margin-top: var(--space-2);
+      border-top: 1px solid rgba(212, 175, 55, 0.14);
+    }
+
+    .faq-item:first-child {
+      margin-top: 0;
+      border-top: none;
+    }
+
+    .faq-item[hidden] {
+      display: none;
+    }
+
+    .faq-question {
+      font-family: var(--font-heading);
+      font-size: var(--fs-base);
+      font-weight: 600;
+      color: var(--text-cream);
+      margin-bottom: 0.35rem;
+    }
+
+    .faq-answer {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .faq-empty {
+      padding: var(--space-3);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      text-align: center;
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+    }
+
+    .faq-empty[hidden] {
+      display: none;
+    }
+
+    /* Right Column: Contact Support Form */
+    .contact-card {
+      background: linear-gradient(160deg, var(--bg-surface), var(--bg-elevated));
+      border: 1px solid var(--border-gold-strong);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-card), var(--shadow-gold);
+    }
+
+    .contact-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: var(--space-3);
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .contact-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .contact-heading {
+      font-size: var(--fs-xl);
+      color: var(--gold-light);
+    }
+
+    .mv-select {
+      cursor: pointer;
+    }
+
+    .mv-select option {
+      background-color: var(--bg-surface);
+      color: var(--text-cream);
+    }
+
+    .mv-textarea {
+      resize: vertical;
+      min-height: 125px;
+    }
+
+    .field-error {
+      font-size: var(--fs-xs);
+      color: #ff9a96;
+      min-height: 1rem;
+      display: none;
+    }
+
+    .field-error.is-visible {
+      display: block;
+    }
+
+    .mv-input.is-invalid,
+    .mv-textarea.is-invalid {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.18);
+    }
+
+    .contact-submit {
+      width: 100%;
+      margin-top: var(--space-1);
+    }
+
+    .form-status {
+      margin-top: var(--space-2);
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: var(--fs-sm);
+      line-height: 1.5;
+      display: none;
+    }
+
+    .form-status.is-success {
+      display: block;
+      background-color: rgba(63, 163, 112, 0.16);
+      border: 1px solid rgba(63, 163, 112, 0.55);
+      color: #b7ebd0;
+    }
+
+    .form-status.is-error {
+      display: block;
+      background-color: rgba(217, 83, 79, 0.16);
+      border: 1px solid rgba(217, 83, 79, 0.55);
+      color: #ffb8b5;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 1024px) {
+      .support-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .support-hero {
+        padding: var(--space-4) 0 var(--space-3);
+      }
+
+      .support-main {
+        padding: var(--space-4) 0 var(--space-5);
+      }
+
+      .support-column-title {
+        font-size: var(--fs-xl);
+      }
+
+      .contact-card {
+        padding: var(--space-3);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .faq-trigger {
+        padding: 0.9rem var(--space-2);
+        font-size: var(--fs-base);
+      }
+
+      .faq-panel {
+        padding: 0 var(--space-2) var(--space-2);
+      }
+
+      .contact-card {
+        padding: var(--space-2);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== SHARED HEADER (SUBPAGE) ==================== -->
+  <header class="site-header">
+    <div class="mv-container navbar">
+      <a href="../index.html" class="brand">
+        <img src="../images/logo.jpg" alt="Multiverse Vault Logo" class="brand-logo" title="This image has been generated by Google Gemini.">
+        <span class="brand-text">
+          <span class="brand-name">Multiverse Vault</span>
+          <span class="brand-tagline">Read. Collect. Belong.</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav id="nav-menu" class="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="explore.html" class="nav-link">Explore</a></li>
+          <li><a href="new-releases.html" class="nav-link">New Releases</a></li>
+          <li><a href="deals.html" class="nav-link">Deals</a></li>
+          <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="my-library.html" class="nav-action-link">My Library</a>
+          <a href="wishlist.html" class="nav-action-link">Wishlist</a>
+          <a href="cart.html" class="nav-action-link">
+            Cart <span id="nav-cart-count" class="cart-count">0</span>
+          </a>
+          <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== CONTACT & FAQ CONTENT ==================== -->
+  <main>
+    <!-- 1. Page Introduction Section -->
+    <section class="support-hero" aria-labelledby="support-heading">
+      <div class="mv-container">
+        <span class="mv-badge mv-badge-gold support-eyebrow">Reader Support</span>
+        <h1 id="support-heading" class="support-title">Contact &amp; FAQ</h1>
+      </div>
+    </section>
+
+    <!-- 2. Main Two-Column Section -->
+    <section class="support-main" aria-label="Frequently Asked Questions and Contact Support">
+      <div class="mv-container support-grid">
+        <!-- LEFT COLUMN: Frequently Asked Questions -->
+        <div class="faq-column">
+          <h2 class="support-column-title">Frequently Asked Questions</h2>
+
+          <div class="faq-search-wrap">
+            <span class="faq-search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="faq-search"
+              class="mv-input faq-search-input"
+              placeholder="Search FAQ (e.g. shipping, packing, reader, refund, library)..."
+              aria-label="Search Frequently Asked Questions"
+            >
+          </div>
+
+          <div id="faq-list" class="faq-list">
+            <!-- Category 1: Shipping -->
+            <div class="faq-category" data-category="Shipping">
+              <button
+                type="button"
+                id="faq-btn-shipping"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-shipping"
+              >
+                <span>Shipping</span>
+                <span class="faq-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </button>
+              <div id="faq-panel-shipping" class="faq-panel" role="region" aria-labelledby="faq-btn-shipping" hidden>
+                <article class="faq-item">
+                  <h3 class="faq-question">Where is print shipping available?</h3>
+                  <p class="faq-answer">
+                    Multiverse Vault dispatches physical comic books, manga volumes, and illustrated
+                    editions across major cities nationwide, while digital releases are accessible
+                    immediately online.
+                  </p>
+                </article>
+                <article class="faq-item">
+                  <h3 class="faq-question">How long does print delivery usually take?</h3>
+                  <p class="faq-answer">
+                    Standard print orders are typically prepared and dispatched shortly after checkout,
+                    with delivery times depending on your city and courier route.
+                  </p>
+                </article>
+                <article class="faq-item">
+                  <h3 class="faq-question">How can I track my order?</h3>
+                  <p class="faq-answer">
+                    Once your physical order is confirmed, tracking details are provided with your
+                    order confirmation reference so you can follow its progress until delivery.
+                  </p>
+                </article>
+                <article class="faq-item">
+                  <h3 class="faq-question">How do shipping charges work?</h3>
+                  <p class="faq-answer">
+                    Standard delivery fees are calculated based on your order total in the Cart and
+                    Checkout pages, and print orders of PKR 6,000+ qualify for free print delivery.
+                  </p>
+                </article>
+              </div>
+            </div>
+
+            <!-- Category 2: Packing -->
+            <div class="faq-category" data-category="Packing">
+              <button
+                type="button"
+                id="faq-btn-packing"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-packing"
+              >
+                <span>Packing</span>
+                <span class="faq-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </button>
+              <div id="faq-panel-packing" class="faq-panel" role="region" aria-labelledby="faq-btn-packing" hidden>
+                <article class="faq-item">
+                  <h3 class="faq-question">How are comic books and manga packed?</h3>
+                  <p class="faq-answer">
+                    Each print book is placed inside a protective sleeve with rigid backing or
+                    cushioned wrapping inside a sturdy mailer to help keep pages flat and clean.
+                  </p>
+                </article>
+                <article class="faq-item">
+                  <h3 class="faq-question">How do you protect corners and spines during delivery?</h3>
+                  <p class="faq-answer">
+                    Multi-volume orders and collector hardcovers are separated with protective padding
+                    and corner cushioning to reduce movement inside the parcel during transit.
+                  </p>
+                </article>
+                <article class="faq-item">
+                  <h3 class="faq-question">What packaging quality standards do you follow?</h3>
+                  <p class="faq-answer">
+                    Our Print Care commitment prioritizes moisture-resistant inner sleeves and
+                    crush-resistant outer cartons designed specifically for books and graphic novels.
+                  </p>
+                </article>
+                <article class="faq-item">
+                  <h3 class="faq-question">What should I do if my parcel arrives with damaged packaging?</h3>
+                  <p class="faq-answer">
+                    Keep the outer box and inner wrapping, note any visible damage to the book, and
+                    share your order details through the Contact Support form so we can review it.
+                  </p>
+                </article>
+              </div>
+            </div>
+
+            <!-- Category 3: Digital Reader -->
+            <div class="faq-category" data-category="Digital Reader">
+              <button
+                type="button"
+                id="faq-btn-reader"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-reader"
+              >
+                <span>Digital Reader</span>
+                <span class="faq-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </button>
+              <div id="faq-panel-reader" class="faq-panel" role="region" aria-labelledby="faq-btn-reader" hidden>
+                <article class="faq-item">
+                  <h3 class="faq-question">How do I access digital comics and sample chapters?</h3>
+                  <p class="faq-answer">
+                    You can open available sample previews directly from the <a href="reader.html" class="text-gold">Digital Reader</a>
+                    or launch unlocked titles from your My Library page.
+                  </p>
+                </article>
+                <article class="faq-item">
+                  <h3 class="faq-question">How do I read online and turn pages?</h3>
+                  <p class="faq-answer">
+                    Inside the Digital Reader, use the Previous and Next buttons below the comic
+                    information box—or your keyboard arrow keys—to move smoothly between pages.
+                  </p>
+                </article>
+                <article class="faq-item">
+                  <h3 class="faq-question">What if panels or pages are not loading properly?</h3>
+                  <p class="faq-answer">
+                    Refresh the page, check that JavaScript is enabled in your browser, and verify
+                    your internet connection. If the issue persists, send us a message via Contact.
+                  </p>
+                </article>
+                <article class="faq-item">
+                  <h3 class="faq-question">Can I preview chapters before buying a print edition?</h3>
+                  <p class="faq-answer">
+                    Yes. Selected series include online previews so you can experience the artwork
+                    and storytelling before adding the physical volume to your cart.
+                  </p>
+                </article>
+              </div>
+            </div>
+
+            <!-- Category 4: Refunds -->
+            <div class="faq-category" data-category="Refunds">
+              <button
+                type="button"
+                id="faq-btn-refunds"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-refunds"
+              >
+                <span>Refunds</span>
+                <span class="faq-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </button>
+              <div id="faq-panel-refunds" class="faq-panel" role="region" aria-labelledby="faq-btn-refunds" hidden>
+                <article class="faq-item">
+                  <h3 class="faq-question">How can I request a refund or replacement review?</h3>
+                  <p class="faq-answer">
+                    Submit your request using the Contact form on this page with your name, email,
+                    Query set to Refunds, and a brief explanation of the order issue for review.
+                  </p>
+                </article>
+                <article class="faq-item">
+                  <h3 class="faq-question">What happens if I receive a damaged or incorrect item?</h3>
+                  <p class="faq-answer">
+                    If an order arrives damaged in transit or does not match the title you selected,
+                    contact support with your order details so the team can inspect the issue.
+                  </p>
+                </article>
+                <article class="faq-item">
+                  <h3 class="faq-question">What factors affect refund eligibility?</h3>
+                  <p class="faq-answer">
+                    Eligibility is reviewed on a case-by-case basis depending on whether the item is
+                    a physical print edition or digital access, its condition, and order status.
+                  </p>
+                </article>
+                <article class="faq-item">
+                  <h3 class="faq-question">How do I contact support regarding a refund inquiry?</h3>
+                  <p class="faq-answer">
+                    Choose &ldquo;Refunds&rdquo; in the Query dropdown beside this FAQ list and
+                    include your order reference and description in the Message box.
+                  </p>
+                </article>
+              </div>
+            </div>
+
+            <!-- Category 5: Account -->
+            <div class="faq-category" data-category="Account">
+              <button
+                type="button"
+                id="faq-btn-account"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-account"
+              >
+                <span>Account</span>
+                <span class="faq-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </button>
+              <div id="faq-panel-account" class="faq-panel" role="region" aria-labelledby="faq-btn-account" hidden>
+                <article class="faq-item">
+                  <h3 class="faq-question">How do I create an account or sign in?</h3>
+                  <p class="faq-answer">
+                    Click the Login button in the top navigation bar (or Sign In in the footer) to
+                    access the account page where you can sign in or register a new reader profile.
+                  </p>
+                </article>
+                <article class="faq-item">
+                  <h3 class="faq-question">What should I do if I forget my password?</h3>
+                  <p class="faq-answer">
+                    Visit the Login page for account recovery options, or send a support inquiry
+                    under the Account category if you need help accessing your profile.
+                  </p>
+                </article>
+                <article class="faq-item">
+                  <h3 class="faq-question">Where do I find my saved titles in My Library?</h3>
+                  <p class="faq-answer">
+                    Use the My Library link in the header or footer to view the volumes and digital
+                    chapters associated with your vault collection.
+                  </p>
+                </article>
+                <article class="faq-item">
+                  <h3 class="faq-question">How do I manage my Wishlist and Shopping Cart?</h3>
+                  <p class="faq-answer">
+                    Open Wishlist or Cart from the top-right navigation bar at any time to review
+                    saved titles, adjust quantities, or proceed toward checkout.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <p id="faq-empty" class="faq-empty" hidden>
+            No matching questions found. Try another keyword or reach out using the Contact form.
+          </p>
+        </div>
+
+        <!-- RIGHT COLUMN: Contact Support Form -->
+        <aside class="contact-column" aria-label="Contact Support Form">
+          <div class="contact-card">
+            <div class="contact-header">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <path d="m3 7 9 6 9-6"/>
+                </svg>
+              </span>
+              <h2 class="contact-heading">Contact</h2>
+            </div>
+
+            <form id="contact-form" novalidate>
+              <!-- Field 1: Your Name -->
+              <div class="mv-form-group">
+                <label for="contact-name" class="mv-label">Your Name <span class="text-gold" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  class="mv-input"
+                  placeholder="Enter your full name"
+                  required
+                  aria-describedby="name-error"
+                >
+                <span id="name-error" class="field-error" role="alert"></span>
+              </div>
+
+              <!-- Field 2: Email Address -->
+              <div class="mv-form-group">
+                <label for="contact-email" class="mv-label">Email Address <span class="text-gold" aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  class="mv-input"
+                  placeholder="you@example.com"
+                  required
+                  aria-describedby="email-error"
+                >
+                <span id="email-error" class="field-error" role="alert"></span>
+              </div>
+
+              <!-- Field 3: Query -->
+              <div class="mv-form-group">
+                <label for="contact-query" class="mv-label">Query</label>
+                <select id="contact-query" name="query" class="mv-select">
+                  <option value="Shipping">Shipping</option>
+                  <option value="Packing">Packing</option>
+                  <option value="Digital Reader">Digital Reader</option>
+                  <option value="Refunds">Refunds</option>
+                  <option value="Account">Account</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <!-- Field 4: Message -->
+              <div class="mv-form-group">
+                <label for="contact-message" class="mv-label">Message <span class="text-gold" aria-hidden="true">*</span></label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="5"
+                  class="mv-textarea"
+                  placeholder="Explain your question or support request in detail..."
+                  required
+                  aria-describedby="message-error"
+                ></textarea>
+                <span id="message-error" class="field-error" role="alert"></span>
+              </div>
+
+              <button type="submit" id="contact-submit-btn" class="btn btn-gold btn-lg contact-submit">
+                Send Support Request
+              </button>
+
+              <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SHARED FOOTER (SUBPAGE) ==================== -->
+  <footer class="site-footer">
+    <div class="mv-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="brand">
+            <img src="../images/logo.jpg" alt="Multiverse Vault Logo" class="brand-logo">
+            <span class="brand-text">
+              <span class="brand-name">Multiverse Vault</span>
+              <span class="brand-tagline">Read. Collect. Belong.</span>
+            </span>
+          </a>
+          <p class="brand-ai-credit">This logo image has been generated by Google Gemini.</p>
+          <p>
+            A fantasy-inspired haven for comic books, manga volumes, and collector's illustrated editions.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Discover</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="explore.html">Explore Catalog</a></li>
+            <li><a href="new-releases.html">New Releases</a></li>
+            <li><a href="deals.html">Vault Deals</a></li>
+            <li><a href="reviews.html">Reader Reviews</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Your Vault</h3>
+          <ul class="footer-links">
+            <li><a href="my-library.html">My Library</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="reader.html">Digital Reader</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="login.html">Sign In</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Guild &amp; Support</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact &amp; FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="footer-year">2026</span> Multiverse Vault. All rights reserved.</span>
+        <span>Read. Collect. Belong.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Script (Subpage Relative Path: ../) -->
+  <script src="../js/main.js"></script>
+
+  <!-- Contact & FAQ Interactive Script -->
+  <script>
+    (function () {
+      /* 1. FAQ Accordion & Live Search */
+      const searchInput = document.getElementById('faq-search');
+      const categories = Array.from(document.querySelectorAll('.faq-category'));
+      const emptyMsg = document.getElementById('faq-empty');
+
+      function setCategoryState(categoryEl, isOpen) {
+        const trigger = categoryEl.querySelector('.faq-trigger');
+        const panel = categoryEl.querySelector('.faq-panel');
+        if (!trigger || !panel) return;
+
+        trigger.setAttribute('aria-expanded', String(isOpen));
+        panel.hidden = !isOpen;
+        categoryEl.classList.toggle('is-open', isOpen);
+      }
+
+      categories.forEach(function (categoryEl) {
+        const trigger = categoryEl.querySelector('.faq-trigger');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', function () {
+          const isCurrentlyOpen = trigger.getAttribute('aria-expanded') === 'true';
+          setCategoryState(categoryEl, !isCurrentlyOpen);
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          const query = searchInput.value.trim().toLowerCase();
+          let visibleCategories = 0;
+
+          categories.forEach(function (categoryEl) {
+            const categoryName = (categoryEl.dataset.category || '').toLowerCase();
+            const items = Array.from(categoryEl.querySelectorAll('.faq-item'));
+
+            if (!query) {
+              categoryEl.hidden = false;
+              items.forEach(function (item) {
+                item.hidden = false;
+              });
+              setCategoryState(categoryEl, false);
+              visibleCategories += 1;
+              return;
+            }
+
+            const categoryMatches = categoryName.includes(query);
+            let matchingItems = 0;
+
+            items.forEach(function (item) {
+              const text = item.textContent.toLowerCase();
+              const isMatch = categoryMatches || text.includes(query);
+              item.hidden = !isMatch;
+              if (isMatch) matchingItems += 1;
+            });
+
+            if (matchingItems > 0) {
+              categoryEl.hidden = false;
+              setCategoryState(categoryEl, true);
+              visibleCategories += 1;
+            } else {
+              categoryEl.hidden = true;
+              setCategoryState(categoryEl, false);
+            }
+          });
+
+          if (emptyMsg) {
+            emptyMsg.hidden = visibleCategories > 0;
+          }
+        });
+      }
+
+      /* 2. Contact Form Validation & Demonstration Submission */
+      const form = document.getElementById('contact-form');
+      const nameInput = document.getElementById('contact-name');
+      const emailInput = document.getElementById('contact-email');
+      const querySelect = document.getElementById('contact-query');
+      const messageInput = document.getElementById('contact-message');
+      const statusBox = document.getElementById('form-status');
+
+      const nameError = document.getElementById('name-error');
+      const emailError = document.getElementById('email-error');
+      const messageError = document.getElementById('message-error');
+
+      function setFieldError(inputEl, errorEl, message) {
+        if (!inputEl || !errorEl) return;
+        if (message) {
+          inputEl.classList.add('is-invalid');
+          inputEl.setAttribute('aria-invalid', 'true');
+          errorEl.textContent = message;
+          errorEl.classList.add('is-visible');
+        } else {
+          inputEl.classList.remove('is-invalid');
+          inputEl.removeAttribute('aria-invalid');
+          errorEl.textContent = '';
+          errorEl.classList.remove('is-visible');
+        }
+      }
+
+      function clearStatus() {
+        if (!statusBox) return;
+        statusBox.className = 'form-status';
+        statusBox.textContent = '';
+      }
+
+      if (form && nameInput && emailInput && querySelect && messageInput) {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        [nameInput, emailInput, messageInput].forEach(function (field) {
+          field.addEventListener('input', function () {
+            if (field === nameInput) setFieldError(nameInput, nameError, '');
+            if (field === emailInput) setFieldError(emailInput, emailError, '');
+            if (field === messageInput) setFieldError(messageInput, messageError, '');
+            if (statusBox && statusBox.classList.contains('is-error')) {
+              clearStatus();
+            }
+          });
+        });
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          clearStatus();
+
+          const nameVal = nameInput.value.trim();
+          const emailVal = emailInput.value.trim();
+          const queryVal = querySelect.value;
+          const messageVal = messageInput.value.trim();
+
+          let firstInvalid = null;
+
+          if (!nameVal) {
+            setFieldError(nameInput, nameError, 'Please enter your name.');
+            firstInvalid = firstInvalid || nameInput;
+          } else {
+            setFieldError(nameInput, nameError, '');
+          }
+
+          if (!emailVal) {
+            setFieldError(emailInput, emailError, 'Please enter your email address.');
+            firstInvalid = firstInvalid || emailInput;
+          } else if (!emailPattern.test(emailVal)) {
+            setFieldError(emailInput, emailError, 'Please enter a valid email address (e.g., name@example.com).');
+            firstInvalid = firstInvalid || emailInput;
+          } else {
+            setFieldError(emailInput, emailError, '');
+          }
+
+          if (!messageVal) {
+            setFieldError(messageInput, messageError, 'Please enter a message describing your question or issue.');
+            firstInvalid = firstInvalid || messageInput;
+          } else {
+            setFieldError(messageInput, messageError, '');
+          }
+
+          if (firstInvalid) {
+            if (statusBox) {
+              statusBox.className = 'form-status is-error';
+              statusBox.textContent = 'Please fix the highlighted fields before submitting.';
+            }
+            firstInvalid.focus();
+            return;
+          }
+
+          // Frontend-only demonstration feedback (no backend connected)
+          form.reset();
+          if (statusBox) {
+            statusBox.className = 'form-status is-success';
+            statusBox.textContent =
+              'Form validation passed for your "' +
+              queryVal +
+              '" inquiry (demo mode: no backend server is connected, so this request was not sent to a live support team).';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
