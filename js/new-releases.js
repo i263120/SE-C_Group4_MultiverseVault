@@ -25,7 +25,7 @@
       format: 'Deluxe Hardcover + Digital',
       releaseDate: '2026-11-24',
       displayDate: 'Nov 24, 2026',
-      price: 28.99,
+      price: 2899,
       image: '../images/cover-astral-sovereign-v1.svg',
       imageAlt: 'Astral Sovereign: Crown of the Ninth Veil, Vol. 1 cover artwork',
       aiGenerated: false,
@@ -45,7 +45,7 @@
       format: 'Collector Tankobon',
       releaseDate: '2026-11-25',
       displayDate: 'Nov 25, 2026',
-      price: 14.99,
+      price: 1499,
       image: '../images/cover-torii-eclipse-v7.svg',
       imageAlt: 'Lanterns Beneath the Crescent Torii, Vol. 7 cover artwork',
       aiGenerated: false,
@@ -65,7 +65,7 @@
       format: 'Gilded Illustrated Novel',
       releaseDate: '2026-11-26',
       displayDate: 'Nov 26, 2026',
-      price: 34.50,
+      price: 3450,
       image: '../images/cover-celestial-herbarium.svg',
       imageAlt: 'The Celestial Herbarium: Illuminated Omnibus cover artwork',
       aiGenerated: false,
@@ -85,7 +85,7 @@
       format: 'Foil Variant Comic',
       releaseDate: '2026-11-18',
       displayDate: 'Nov 18, 2026',
-      price: 9.99,
+      price: 999,
       image: '../images/cover-obsidian-vault-01.svg',
       imageAlt: 'Chronicles of the Obsidian Vault, Issue #1 cover artwork',
       aiGenerated: false,
@@ -105,7 +105,7 @@
       format: 'Paperback + Bookmark',
       releaseDate: '2026-11-12',
       displayDate: 'Nov 12, 2026',
-      price: 13.50,
+      price: 1350,
       image: '../images/cover-ashen-pagoda-v12.svg',
       imageAlt: 'Blade of the Ashen Pagoda, Vol. 12 cover artwork',
       aiGenerated: false,
@@ -125,7 +125,7 @@
       format: 'Full-Color Softcover',
       releaseDate: '2026-11-08',
       displayDate: 'Nov 08, 2026',
-      price: 21.00,
+      price: 2100,
       image: '../images/cover-starlight-scroll-s3.svg',
       imageAlt: 'Starlight Scroll of Aethelgard, Season 3 Print cover artwork',
       aiGenerated: false,
@@ -145,7 +145,7 @@
       format: 'Slipcase Collector Set',
       releaseDate: '2026-12-10',
       displayDate: 'Dec 10, 2026',
-      price: 44.00,
+      price: 4400,
       image: '../images/cover-riftwalker-omnibus.svg',
       imageAlt: 'Riftwalker: Golden Tempest Omnibus cover artwork',
       aiGenerated: false,
@@ -165,7 +165,7 @@
       format: 'Special Dust-Jacket Edition',
       releaseDate: '2026-12-15',
       displayDate: 'Dec 15, 2026',
-      price: 16.50,
+      price: 1650,
       image: '../images/cover-moonlit-pilgrim-v1.svg',
       imageAlt: 'Pilgrim of the Silent Ridge, Vol. 1 cover artwork',
       aiGenerated: false,
@@ -185,7 +185,7 @@
       format: 'Gold-Foiled Hardcover',
       releaseDate: '2026-12-22',
       displayDate: 'Dec 22, 2026',
-      price: 39.99,
+      price: 3999,
       image: '../images/cover-vault-compendium.svg',
       imageAlt: 'Grand Vault Lorebook & Art Compendium cover artwork',
       aiGenerated: false,
@@ -401,7 +401,7 @@
             '<p class="nr-card-desc">' + escapeHtml(book.description) + '</p>' +
             '<div class="nr-card-footer">' +
               '<div class="nr-card-price-row">' +
-                '<span class="nr-card-price">$' + book.price.toFixed(2) + '</span>' +
+                '<span class="nr-card-price">Rs ' + book.price.toLocaleString() + '</span>' +
                 '<span class="nr-card-format">' + escapeHtml(book.format) + '</span>' +
               '</div>' +
               '<div class="nr-card-buttons">' +
