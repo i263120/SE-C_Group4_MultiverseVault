@@ -21,7 +21,8 @@
   <!-- ==================== SHARED HEADER (SUBPAGE) ==================== -->
   <header class="site-header">
     <div class="mv-container navbar">
-      <a href="../index.html" class="brand">
+      <!-- Brand / Logo Link -->
+      <a href="../index.html" class="brand" aria-label="Multiverse Vault — Return to Homepage">
         <img src="../images/logo-crest.svg" alt="" class="brand-logo-img" width="40" height="40" aria-hidden="true">
         <span class="brand-text">
           <span class="brand-name">Multiverse Vault</span>
@@ -29,6 +30,7 @@
         </span>
       </a>
 
+      <!-- Mobile Nav Toggle -->
       <button
         type="button"
         id="nav-toggle"
@@ -52,13 +54,14 @@
           <li><a href="about.html" class="nav-link">About Us</a></li>
         </ul>
 
-        <div class="nav-actions">
-          <a href="my-library.html" class="nav-action-link">My Library</a>
-          <a href="wishlist.html" class="nav-action-link">Wishlist</a>
-          <a href="cart.html" class="nav-action-link">
-            Cart <span id="nav-cart-count" class="cart-count">0</span>
+        <!-- User Actions: Library, Wishlist, Cart, Login -->
+        <div class="nav-actions" role="group" aria-label="User account and cart actions">
+          <a href="my-library.html" class="nav-action-link" aria-label="My Library — view your saved books">My Library</a>
+          <a href="wishlist.html" class="nav-action-link" aria-label="Wishlist — view your saved wishlist">Wishlist</a>
+          <a href="cart.html" class="nav-action-link" aria-label="Shopping Cart">
+            Cart <span id="nav-cart-count" class="cart-count" aria-hidden="true">0</span>
           </a>
-          <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+          <a href="login.html" class="btn btn-outline btn-sm" aria-label="Login to your Vault account">Login</a>
         </div>
       </nav>
     </div>
