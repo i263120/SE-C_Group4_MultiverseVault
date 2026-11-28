@@ -58,18 +58,25 @@
     /* Left Column: FAQ Search & Accordions */
     .faq-search-wrap {
       position: relative;
-      margin-bottom: var(--space-3);
+      width: 100%;
+      margin-bottom: 1.75rem;
     }
 
     .faq-search-icon {
       position: absolute;
-      left: 0.9rem;
+      left: 1.05rem;
       top: 50%;
       transform: translateY(-50%);
-      width: 18px;
-      height: 18px;
+      width: 22px;
+      height: 22px;
       color: var(--gold-light);
       pointer-events: none;
+      transition: color 0.24s ease, transform 0.24s ease;
+    }
+
+    .faq-search-wrap:focus-within .faq-search-icon {
+      color: var(--gold-primary);
+      transform: translateY(-50%) scale(1.06);
     }
 
     .faq-search-icon svg {
@@ -77,20 +84,40 @@
       height: 100%;
       stroke: currentColor;
       fill: none;
-      stroke-width: 2;
+      stroke-width: 2.1;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
     .faq-search-input {
-      padding-left: 2.6rem;
+      width: 100%;
+      min-height: 54px;
+      padding: 0.95rem 1.15rem 0.95rem 3.25rem;
+      font-size: 1.02rem;
+      line-height: 1.4;
       background-color: var(--bg-surface);
+      border: 1px solid var(--border-gold-strong);
+      border-radius: var(--radius-md);
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.28);
+      transition: border-color 0.24s ease, background-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .faq-search-input::placeholder {
+      font-size: 0.98rem;
+      color: rgba(245, 239, 224, 0.62);
+    }
+
+    .faq-search-input:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      background-color: var(--bg-elevated);
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2), var(--shadow-gold);
     }
 
     .faq-list {
       display: flex;
       flex-direction: column;
-      gap: var(--space-2);
+      gap: 1rem;
     }
 
     .faq-category {
@@ -99,7 +126,13 @@
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-card);
       overflow: hidden;
-      transition: border-color var(--transition), box-shadow var(--transition);
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .faq-category:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-gold-strong);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), 0 0 14px rgba(212, 175, 55, 0.16);
     }
 
     .faq-category.is-open {
@@ -113,48 +146,65 @@
       align-items: center;
       justify-content: space-between;
       gap: var(--space-2);
-      padding: 1.05rem var(--space-3);
+      padding: 1.15rem 1.35rem;
       text-align: left;
+      cursor: pointer;
       font-family: var(--font-heading);
       font-size: var(--fs-lg);
       font-weight: 700;
       color: var(--gold-light);
       letter-spacing: 0.03em;
-      transition: background-color var(--transition), color var(--transition);
+      transition: background-color 0.24s ease, color 0.24s ease;
     }
 
     .faq-trigger:hover {
-      background-color: rgba(37, 24, 60, 0.75);
+      background-color: rgba(45, 29, 72, 0.85);
       color: var(--text-cream);
+    }
+
+    .faq-trigger:focus-visible {
+      outline: 2px solid var(--gold-primary);
+      outline-offset: -2px;
+      background-color: rgba(45, 29, 72, 0.85);
     }
 
     .faq-arrow {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 20px;
-      height: 20px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.28);
       color: var(--gold-primary);
       flex-shrink: 0;
-      transition: transform var(--transition);
+      transition: transform 0.24s ease, background-color 0.24s ease, border-color 0.24s ease;
+    }
+
+    .faq-trigger:hover .faq-arrow {
+      background-color: rgba(212, 175, 55, 0.22);
+      border-color: var(--gold-primary);
     }
 
     .faq-arrow svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 2.2;
+      stroke-width: 2.3;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
     .faq-trigger[aria-expanded="true"] .faq-arrow {
       transform: rotate(180deg);
+      background-color: rgba(212, 175, 55, 0.24);
+      border-color: var(--gold-primary);
     }
 
     .faq-panel {
-      padding: 0 var(--space-3) var(--space-3);
+      padding: 0.25rem 1.35rem 1.25rem;
       border-top: 1px solid var(--border-gold);
       background-color: rgba(18, 11, 30, 0.45);
     }
@@ -164,8 +214,8 @@
     }
 
     .faq-item {
-      padding-top: var(--space-2);
-      margin-top: var(--space-2);
+      padding-top: 1rem;
+      margin-top: 1rem;
       border-top: 1px solid rgba(212, 175, 55, 0.14);
     }
 
@@ -252,6 +302,42 @@
       color: var(--gold-light);
     }
 
+    .contact-card .mv-form-group {
+      gap: 0.48rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .contact-card .mv-label {
+      letter-spacing: 0.015em;
+    }
+
+    .contact-card .mv-input,
+    .contact-card .mv-select,
+    .contact-card .mv-textarea {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      font-size: 0.98rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-vault);
+      color: var(--text-cream);
+      transition: border-color 0.24s ease, box-shadow 0.24s ease, background-color 0.24s ease;
+    }
+
+    .contact-card .mv-input,
+    .contact-card .mv-select {
+      min-height: 46px;
+    }
+
+    .contact-card .mv-input:focus,
+    .contact-card .mv-select:focus,
+    .contact-card .mv-textarea:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      background-color: rgba(18, 11, 30, 0.98);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+
     .mv-select {
       cursor: pointer;
     }
@@ -263,7 +349,8 @@
 
     .mv-textarea {
       resize: vertical;
-      min-height: 125px;
+      min-height: 132px;
+      line-height: 1.6;
     }
 
     .field-error {
@@ -285,7 +372,17 @@
 
     .contact-submit {
       width: 100%;
-      margin-top: var(--space-1);
+      min-height: 50px;
+      margin-top: 0.35rem;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .contact-submit:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 3px;
     }
 
     .form-status {
@@ -311,6 +408,23 @@
       color: #ffb8b5;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .faq-search-icon,
+      .faq-search-input,
+      .faq-category,
+      .faq-trigger,
+      .faq-arrow,
+      .contact-card .mv-input,
+      .contact-card .mv-select,
+      .contact-card .mv-textarea {
+        transition: none;
+      }
+
+      .faq-category:hover {
+        transform: none;
+      }
+    }
+
     /* Responsive Adjustments */
     @media (max-width: 1024px) {
       .support-grid {
@@ -332,23 +446,59 @@
         font-size: var(--fs-xl);
       }
 
+      .faq-search-wrap {
+        margin-bottom: 1.35rem;
+      }
+
+      .faq-search-input {
+        min-height: 50px;
+        padding: 0.85rem 1rem 0.85rem 3rem;
+        font-size: 0.98rem;
+      }
+
       .contact-card {
         padding: var(--space-3);
       }
     }
 
     @media (max-width: 480px) {
+      .faq-search-icon {
+        left: 0.9rem;
+        width: 19px;
+        height: 19px;
+      }
+
+      .faq-search-input {
+        min-height: 48px;
+        padding: 0.8rem 0.9rem 0.8rem 2.75rem;
+        font-size: 0.94rem;
+      }
+
+      .faq-search-input::placeholder {
+        font-size: 0.9rem;
+      }
+
       .faq-trigger {
-        padding: 0.9rem var(--space-2);
+        padding: 0.95rem var(--space-2);
         font-size: var(--fs-base);
       }
 
+      .faq-arrow {
+        width: 24px;
+        height: 24px;
+      }
+
       .faq-panel {
-        padding: 0 var(--space-2) var(--space-2);
+        padding: 0.15rem var(--space-2) var(--space-2);
       }
 
       .contact-card {
         padding: var(--space-2);
+      }
+
+      .contact-submit {
+        min-height: 46px;
+        font-size: 0.95rem;
       }
     }
   </style>
