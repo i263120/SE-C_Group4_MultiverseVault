@@ -607,7 +607,7 @@
           '    </div>' +
           '    <div class="mv-card-actions">' +
           '      <button type="button" class="mv-btn mv-btn-primary mv-btn-sm" data-open-reader="' + item.id + '">' + ctaLabel + '</button>' +
-          '      <a class="mv-btn mv-btn-secondary mv-btn-sm" href="book-details.html?id=' + encodeURIComponent(item.id) + '">Details</a>' +
+          '      <a class="mv-btn mv-btn-secondary mv-btn-sm" href="book-details.html?book=' + encodeURIComponent(item.id) + '">Details</a>' +
           '    </div>' +
           '  </div>' +
           '</article>'
@@ -846,7 +846,7 @@
           '    </div>' +
           '    <div class="mv-card-actions">' +
           '      <button type="button" class="mv-btn mv-btn-secondary mv-btn-sm" data-add-wish="' + item.id + '">♡ Save to Wishlist</button>' +
-          '      <a class="mv-btn mv-btn-secondary mv-btn-sm" href="book-details.html?id=' + encodeURIComponent(item.id) + '">Details</a>' +
+          '      <a class="mv-btn mv-btn-secondary mv-btn-sm" href="book-details.html?book=' + encodeURIComponent(item.id) + '">Details</a>' +
           '    </div>' +
           '  </div>' +
           '</article>'
@@ -973,7 +973,7 @@
           '    </div>' +
           '    <div class="mv-card-actions">' +
           '      <button type="button" class="mv-btn mv-btn-primary mv-btn-sm" data-move-cart="' + item.id + '">Move to Cart</button>' +
-          '      <a class="mv-btn mv-btn-secondary mv-btn-sm" href="book-details.html?id=' + encodeURIComponent(item.id) + '">Details</a>' +
+          '      <a class="mv-btn mv-btn-secondary mv-btn-sm" href="book-details.html?book=' + encodeURIComponent(item.id) + '">Details</a>' +
           '    </div>' +
           '  </div>' +
           '</article>'
