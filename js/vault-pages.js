@@ -245,6 +245,11 @@
       return typeof id === "string" && id.length > 0;
     });
     writeStorage(STORAGE_KEYS.WISHLIST, normalized);
+    return stored;
+  }
+
+  function saveWishlistIds(ids) {
+    writeStorage(STORAGE_KEYS.WISHLIST, ids);
     updateHeaderBadges();
   }
 
@@ -767,6 +772,8 @@
         }
         return null;
       }).filter(Boolean);
+    function getWishlistBooks() {
+      return getWishlistIds().map(findBook).filter(Boolean);
     }
 
     function renderSummary(items) {
@@ -864,6 +871,14 @@
       showToast(toastText || ("Removed " + (book ? book.title : "item") + " from Wishlist."), "Undo", function () {
         writeStorage(STORAGE_KEYS.WISHLIST, prev);
         updateHeaderBadges();
+      var ids = getWishlistIds();
+      var prev = ids.slice();
+      var next = ids.filter(function (id) { return id !== bookId; });
+      saveWishlistIds(next);
+      renderWishlist();
+      var book = findBook(bookId);
+      showToast(toastText || ("Removed " + (book ? book.title : "item") + " from Wishlist."), "Undo", function () {
+        saveWishlistIds(prev);
         renderWishlist();
       });
     }

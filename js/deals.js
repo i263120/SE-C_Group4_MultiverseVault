@@ -82,7 +82,7 @@
   ------------------------------------------------------------------ */
   function addToCart(title, priceRaw, coverSrc) {
     var cart      = readCart();
-    var priceNum  = parseInt(priceRaw, 10) || 0;
+    var priceNum  = parseFloat(priceRaw) || 0;
 
     // Build a simple slug id from the title
     var id = 'deals-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
