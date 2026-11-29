@@ -16,12 +16,12 @@
     ORDERS: 'mv_orders'
   };
 
-  var SHIPPING_RATES = {
+  var SHIPPING_RATES = (window.MultiverseProducts && window.MultiverseProducts.SHIPPING_RATES) || {
     standard: 4.99,
     express: 12.99
   };
 
-  var FREE_SHIPPING_THRESHOLD = 50.0;
+  var FREE_SHIPPING_THRESHOLD = (window.MultiverseProducts && window.MultiverseProducts.FREE_SHIPPING_THRESHOLD) || 50.0;
 
   var PROMO_CODES = {
     VAULT10: {
@@ -121,7 +121,23 @@
       .replace(/'/g, '&#39;');
   }
 
+  function parsePrice(rawPrice) {
+    if (window.MultiverseProducts && typeof window.MultiverseProducts.parsePrice === 'function') {
+      return window.MultiverseProducts.parsePrice(rawPrice);
+    }
+    if (typeof rawPrice === 'number') {
+      return isFinite(rawPrice) && rawPrice > 0 ? Number(rawPrice.toFixed(2)) : null;
+    }
+    var cleaned = String(rawPrice == null ? '' : rawPrice).replace(/[^0-9.]/g, '');
+    if (!cleaned) return null;
+    var num = Number(cleaned);
+    return isFinite(num) && num > 0 ? Number(num.toFixed(2)) : null;
+  }
+
   function formatPrice(amount) {
+    if (window.MultiverseProducts && typeof window.MultiverseProducts.formatPrice === 'function') {
+      return window.MultiverseProducts.formatPrice(amount, true);
+    }
     var num = Number(amount);
     if (!isFinite(num) || num < 0) num = 0;
     return '$' + num.toFixed(2);
@@ -130,6 +146,7 @@
   /**
    * Normalize a cart item so items added from any team page
    * (using `quantity` or `qty`, `image` or `cover`) work uniformly.
+   * Resolves canonical USD price from MultiverseProducts when available.
    */
   function normalizeItem(raw) {
     if (!raw || typeof raw !== 'object') return null;
@@ -137,8 +154,13 @@
     var qty = parseInt(raw.quantity != null ? raw.quantity : raw.qty, 10);
     if (!isFinite(qty) || qty < 1) qty = 1;
 
-    var price = Number(raw.price);
-    if (!isFinite(price) || price < 0) price = 0;
+    var resolved = window.MultiverseProducts && typeof window.MultiverseProducts.resolveItemPrice === 'function'
+      ? window.MultiverseProducts.resolveItemPrice(raw)
+      : parsePrice(raw.price);
+    var price = resolved !== null ? resolved : 0;
+    if (resolved === null) {
+      console.warn('[Cart] Missing or invalid price for item:', raw.id || raw.title, raw.price);
+    }
 
     var title = String(raw.title || 'Untitled Volume');
     var format = String(raw.format || raw.edition || raw.category || 'Standard Edition');

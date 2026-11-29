@@ -15,19 +15,15 @@ Google Form: https://docs.google.com/forms/d/e/1FAIpQLSdAK77dd1OgiEjoHuhxfcuJMhK
 | Homepage, website introduction and navigation | Navigation | Home | Rohab |
 | Browse physical comics and manga | Book Discovery | Explore | Rohab |
 | View book details, ratings, prices, wishlist and cart options | Book Information | Book Details | Rohab |
-
 | Digital book reader | Digital Reading | Reader | Hania |
 | Website information and introduction | Information | About Us | Hania |
 | Contact information and FAQs | Customer Support | Contact & FAQ | Hania |
-
 | User login | Authentication | Login | Raja Murtaza |
 | Save and manage favourite books | Personalization | Wishlist | Raja Murtaza |
 | Personal book collection | Library Management | My Library | Raja Murtaza |
-
 | Recently released comics and manga | Book Discovery | New Releases | Mutayyab |
 | Book reviews and ratings | User Engagement | Reviews | Mutayyab |
 | Special offers and discounts | Promotions | Deals | Mutayyab |
-
 | View and manage selected items | Shopping | Cart | Rayyan |
 | Complete purchases | Order Processing | Checkout | Rayyan |
 | Order summary and confirmation | Order Management | Order Confirmation | Rayyan |

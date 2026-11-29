@@ -86,6 +86,10 @@
 
     // Build a simple slug id from the title
     var id = 'deals-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    var catalogBook = window.MultiverseProducts && window.MultiverseProducts.getBookById(id);
+    if (catalogBook && typeof catalogBook.price === 'number') {
+      priceNum = catalogBook.price;
+    }
 
     // Check if item already in cart — if so, increment quantity
     var existing = null;

@@ -705,20 +705,25 @@
     };
 
     function formatPrice(val) {
-      return "$" + val.toFixed(2);
+      if (window.MultiverseProducts && typeof window.MultiverseProducts.formatPrice === "function") {
+        return window.MultiverseProducts.formatPrice(val, true);
+      }
+      var num = Number(val);
+      if (!isFinite(num) || num < 0) num = 0;
+      return "$" + num.toFixed(2);
     }
 
     // Fallback metadata for titles defined in book-details.html in case an
     // older localStorage entry only stored { id, title, cover } without price.
     var DETAILS_FALLBACK = {
-      "shadow-king": { title: "Shadow King", author: "Vault Studios", category: "Comics", price: 1299, rating: 4.7, cover: "../images/comics/comic-01.jpg" },
-      "crimson-quest": { title: "Crimson Quest", author: "Arc Collective", category: "Comics", price: 1199, rating: 4.5, cover: "../images/comics/comic-02.jpg" },
-      "guardians-of-eldoria": { title: "Guardians of Eldoria", author: "E. Noor", category: "Comics", price: 1499, rating: 4.8, cover: "../images/comics/comic-03.jpg" },
-      "the-last-realm": { title: "The Last Realm", author: "R. Malik", category: "Comics", price: 1249, rating: 4.6, cover: "../images/comics/comic-04.jpg" },
-      "moonlight": { title: "Moonlight", author: "Hana Mori", category: "Manga", price: 999, rating: 4.9, cover: "../images/manga/manga-01.jpg" },
-      "crystal-hearts": { title: "Crystal Hearts", author: "Yuki Sato", category: "Manga", price: 1049, rating: 4.7, cover: "../images/manga/manga-02.jpg" },
-      "whispering-sky": { title: "Whispering Sky", author: "Rei Tanaka", category: "Manga", price: 1099, rating: 4.6, cover: "../images/manga/manga-03.jpg" },
-      "crimson-moon": { title: "Crimson Moon", author: "Akira Ozu", category: "Manga", price: 1149, rating: 4.8, cover: "../images/manga/manga-04.jpg" }
+      "shadow-king": { title: "Shadow King", author: "Vault Studios", category: "Comics", price: 12.99, rating: 4.7, cover: "../images/comics/comic-01.jpg" },
+      "crimson-quest": { title: "Crimson Quest", author: "Arc Collective", category: "Comics", price: 11.99, rating: 4.5, cover: "../images/comics/comic-02.jpg" },
+      "guardians-of-eldoria": { title: "Guardians of Eldoria", author: "E. Noor", category: "Comics", price: 14.99, rating: 4.8, cover: "../images/comics/comic-03.jpg" },
+      "the-last-realm": { title: "The Last Realm", author: "R. Malik", category: "Comics", price: 12.49, rating: 4.6, cover: "../images/comics/comic-04.jpg" },
+      "moonlight": { title: "Moonlight", author: "Hana Mori", category: "Manga", price: 9.99, rating: 4.9, cover: "../images/manga/manga-01.jpg" },
+      "crystal-hearts": { title: "Crystal Hearts", author: "Yuki Sato", category: "Manga", price: 10.49, rating: 4.7, cover: "../images/manga/manga-02.jpg" },
+      "whispering-sky": { title: "Whispering Sky", author: "Rei Tanaka", category: "Manga", price: 10.99, rating: 4.6, cover: "../images/manga/manga-03.jpg" },
+      "crimson-moon": { title: "Crimson Moon", author: "Akira Ozu", category: "Manga", price: 11.49, rating: 4.8, cover: "../images/manga/manga-04.jpg" }
     };
 
     function getWishlistBooks() {

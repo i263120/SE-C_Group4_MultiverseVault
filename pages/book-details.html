@@ -429,7 +429,7 @@
               <div class="bd-action-row">
                 <div class="bd-price-block">
                   <span class="bd-price-label">Physical Copy</span>
-                  <span class="bd-price" id="bd-physical-price">Rs. 0</span>
+                  <span class="bd-price" id="bd-physical-price">$0.00</span>
                 </div>
                 <button class="btn btn-gold" id="btn-add-cart">🛒 &nbsp;Add to Cart</button>
               </div>
@@ -437,7 +437,7 @@
               <div class="bd-action-row">
                 <div class="bd-price-block">
                   <span class="bd-price-label">Digital Access</span>
-                  <span class="bd-price" id="bd-digital-price">Rs. 0</span>
+                  <span class="bd-price" id="bd-digital-price">$0.00</span>
                 </div>
                 <a href="reader.html" class="btn btn-outline" id="btn-read-online">📖 &nbsp;Read Online</a>
               </div>
@@ -541,6 +541,7 @@
 
   <!-- Shared JS -->
   <script src="../js/main.js"></script>
+  <script src="../js/products.js"></script>
 
   <!-- Page-specific JS -->
   <script>
@@ -559,8 +560,8 @@
         rating: 4.7,
         reviewCount: 128,
         description: 'A dark fantasy epic set in a crumbling empire where a fallen king must reclaim his throne from the shadows.',
-        physicalPrice: 'Rs. 1,299',
-        digitalPrice: 'Rs. 499',
+        physicalPrice: 12.99,
+        digitalPrice: 4.99,
         synopsis: 'When the Shadow King falls, the world falls with him. Stripped of his throne and his memories, King Aldric must journey through the cursed Veillands to uncover the truth behind his betrayal — before the darkness consumes everything he once protected.',
         details: { publisher: 'Vault Press', genre: 'Dark Fantasy', pages: 256, language: 'English', released: '2024' }
       },
@@ -574,8 +575,8 @@
         rating: 4.5,
         reviewCount: 94,
         description: 'A band of unlikely heroes embarks on a blood-soaked quest across a dying world.',
-        physicalPrice: 'Rs. 1,199',
-        digitalPrice: 'Rs. 449',
+        physicalPrice: 11.99,
+        digitalPrice: 4.49,
         synopsis: 'Five strangers. One impossible quest. The Crimson Relic has the power to restore a shattered world — or destroy what little remains. Can this unlikely fellowship survive long enough to find out?',
         details: { publisher: 'Arc Press', genre: 'Epic Fantasy', pages: 220, language: 'English', released: '2024' }
       },
@@ -589,8 +590,8 @@
         rating: 4.8,
         reviewCount: 212,
         description: 'Ancient guardians awaken to defend a magical realm from an encroaching void.',
-        physicalPrice: 'Rs. 1,499',
-        digitalPrice: 'Rs. 549',
+        physicalPrice: 14.99,
+        digitalPrice: 5.49,
         synopsis: 'Eldoria has stood for a thousand years — but the Void grows stronger with every passing moon. The Guardians, bound by an ancient oath, must rise again even at the cost of their own existence.',
         details: { publisher: 'Eldoria Press', genre: 'Fantasy', pages: 288, language: 'English', released: '2025' }
       },
@@ -604,8 +605,8 @@
         rating: 4.6,
         reviewCount: 76,
         description: 'The final kingdom stands alone against an unstoppable tide of darkness.',
-        physicalPrice: 'Rs. 1,249',
-        digitalPrice: 'Rs. 499',
+        physicalPrice: 12.49,
+        digitalPrice: 4.99,
         synopsis: 'Every realm has fallen. Only one remains. When the last king refuses to surrender, he sparks a resistance that will either save humanity — or doom it forever.',
         details: { publisher: 'Vault Press', genre: 'Dark Fantasy', pages: 240, language: 'English', released: '2025' }
       },
@@ -619,8 +620,8 @@
         rating: 4.9,
         reviewCount: 347,
         description: 'A quiet romance unfolds under moonlit skies in a sleepy coastal town.',
-        physicalPrice: 'Rs. 999',
-        digitalPrice: 'Rs. 349',
+        physicalPrice: 9.99,
+        digitalPrice: 3.49,
         synopsis: 'Every night at the old lighthouse, two strangers keep an accidental appointment. Neither knows the other\'s name. Neither plans to fall in love. But the moonlight has other ideas.',
         details: { publisher: 'Sakura Manga', genre: 'Romance / Slice of Life', pages: 192, language: 'English', released: '2024' }
       },
@@ -634,8 +635,8 @@
         rating: 4.7,
         reviewCount: 189,
         description: 'A girl discovers her heart holds the power to heal — or shatter — entire worlds.',
-        physicalPrice: 'Rs. 1,049',
-        digitalPrice: 'Rs. 399',
+        physicalPrice: 10.49,
+        digitalPrice: 3.99,
         synopsis: 'Hana always knew she was different. When a mysterious crystal appears in her chest, she must choose: use its power to heal the broken world around her, or protect herself from those who would rip it out.',
         details: { publisher: 'Crystal House', genre: 'Fantasy / Romance', pages: 208, language: 'English', released: '2024' }
       },
@@ -649,8 +650,8 @@
         rating: 4.6,
         reviewCount: 143,
         description: 'Above the clouds, a world of floating islands holds secrets older than the earth below.',
-        physicalPrice: 'Rs. 1,099',
-        digitalPrice: 'Rs. 399',
+        physicalPrice: 10.99,
+        digitalPrice: 3.99,
         synopsis: 'Sora has always dreamed of the sky. When she falls upward into a world of drifting islands and sky-whales, she discovers a civilisation that has been watching her world for centuries — and waiting.',
         details: { publisher: 'Sky Press', genre: 'Adventure / Fantasy', pages: 224, language: 'English', released: '2025' }
       },
@@ -664,8 +665,8 @@
         rating: 4.8,
         reviewCount: 265,
         description: 'A cursed samurai seeks redemption under a moon that bleeds red every hundred years.',
-        physicalPrice: 'Rs. 1,149',
-        digitalPrice: 'Rs. 449',
+        physicalPrice: 11.49,
+        digitalPrice: 4.49,
         synopsis: 'Every hundred years, the moon runs red with the blood of old sins. Ryuu, cursed by the Moon Demon, has lived through seventeen such nights. This one will be his last — one way or another.',
         details: { publisher: 'Crimson House', genre: 'Action / Supernatural', pages: 248, language: 'English', released: '2025' }
       }
@@ -734,9 +735,16 @@
       /* Description */
       document.getElementById('bd-description').textContent = book.description;
 
-      /* Prices */
-      document.getElementById('bd-physical-price').textContent = book.physicalPrice;
-      document.getElementById('bd-digital-price').textContent  = book.digitalPrice;
+      /* Prices — read from central catalog (MultiverseProducts) when available */
+      var catalogEntry = window.MultiverseProducts && window.MultiverseProducts.getBookById(id);
+      var physVal = catalogEntry && typeof catalogEntry.price === 'number' ? catalogEntry.price : parseNumericPrice(book.physicalPrice);
+      var digVal  = catalogEntry && typeof catalogEntry.digitalPrice === 'number' ? catalogEntry.digitalPrice : parseNumericPrice(book.digitalPrice);
+      document.getElementById('bd-physical-price').textContent = window.MultiverseProducts
+        ? window.MultiverseProducts.formatPrice(physVal, false, book.title + ' (Physical)')
+        : '$' + physVal.toFixed(2);
+      document.getElementById('bd-digital-price').textContent = window.MultiverseProducts
+        ? window.MultiverseProducts.formatPrice(digVal, false, book.title + ' (Digital)')
+        : '$' + digVal.toFixed(2);
 
       /* Read Online link — pass selected book ID to reader.html */
       var readBtn = document.getElementById('btn-read-online');
@@ -765,10 +773,24 @@
     function addToCart(book, id) {
       var cart = JSON.parse(localStorage.getItem('mv_cart') || '[]');
       var existing = cart.find(function (item) { return item.id === id; });
+      var catalogEntry = window.MultiverseProducts && window.MultiverseProducts.getBookById(id);
+      var numericPrice = catalogEntry && typeof catalogEntry.price === 'number'
+        ? catalogEntry.price
+        : parseNumericPrice(book.physicalPrice);
       if (existing) {
         existing.quantity = (existing.quantity || 1) + 1;
+        existing.price = numericPrice;
       } else {
-        cart.push({ id: id, title: book.title, price: book.physicalPrice, quantity: 1, cover: book.cover });
+        cart.push({
+          id: id,
+          title: book.title,
+          author: book.storyBy || 'Vault Studios',
+          category: book.categoryLabel || 'Book',
+          format: 'Physical Copy',
+          price: numericPrice,
+          quantity: 1,
+          cover: book.cover
+        });
       }
       localStorage.setItem('mv_cart', JSON.stringify(cart));
 
@@ -839,9 +861,9 @@
        BOOT
     ===================================================== */
     document.addEventListener('DOMContentLoaded', function () {
-      /* Parse ?book=<id> from URL */
+      /* Parse ?book=<id> or ?id=<id> from URL */
       var params = new URLSearchParams(window.location.search);
-      var bookId = params.get('book');
+      var bookId = params.get('book') || params.get('id');
 
       var book = bookId ? BOOKS[bookId] : null;
 

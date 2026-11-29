@@ -401,7 +401,7 @@
             '<p class="nr-card-desc">' + escapeHtml(book.description) + '</p>' +
             '<div class="nr-card-footer">' +
               '<div class="nr-card-price-row">' +
-                '<span class="nr-card-price">$' + book.price.toFixed(2) + '</span>' +
+                '<span class="nr-card-price">' + (window.MultiverseProducts ? window.MultiverseProducts.formatPrice(book.price, false, book.title) : '$' + Number(book.price).toFixed(2)) + '</span>' +
                 '<span class="nr-card-format">' + escapeHtml(book.format) + '</span>' +
               '</div>' +
               '<div class="nr-card-buttons">' +

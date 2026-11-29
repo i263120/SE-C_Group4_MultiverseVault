@@ -500,6 +500,7 @@
 
   <!-- Shared Script (Subpage Relative Path: ../) -->
   <script src="../js/main.js"></script>
+  <script src="../js/products.js"></script>
 
   <!-- Confirmed Order Summary Script -->
   <script>
@@ -515,10 +516,32 @@
           .replace(/'/g, '&#39;');
       }
 
+      function parsePrice(rawPrice) {
+        if (window.MultiverseProducts && typeof window.MultiverseProducts.parsePrice === 'function') {
+          return window.MultiverseProducts.parsePrice(rawPrice) || 0;
+        }
+        if (typeof rawPrice === 'number') {
+          return isFinite(rawPrice) && rawPrice >= 0 ? rawPrice : 0;
+        }
+        var cleaned = String(rawPrice == null ? '' : rawPrice).replace(/[^0-9.]/g, '');
+        var num = Number(cleaned);
+        return isFinite(num) && num >= 0 ? num : 0;
+      }
+
       function formatPrice(amount) {
-        var num = Number(amount);
-        if (!isFinite(num) || num < 0) num = 0;
+        if (window.MultiverseProducts && typeof window.MultiverseProducts.formatPrice === 'function') {
+          return window.MultiverseProducts.formatPrice(amount, true);
+        }
+        var num = parsePrice(amount);
         return '$' + num.toFixed(2);
+      }
+
+      function resolveItemUnitPrice(item) {
+        if (window.MultiverseProducts && typeof window.MultiverseProducts.resolveItemPrice === 'function') {
+          var resolved = window.MultiverseProducts.resolveItemPrice(item);
+          if (resolved !== null) return resolved;
+        }
+        return parsePrice(item && item.price);
       }
 
       function formatDate(isoString) {
@@ -618,6 +641,7 @@
         if (itemCountEl) itemCountEl.textContent = String(totalQty);
 
         var itemsListEl = document.getElementById('confirmed-items-list');
+        var computedSubtotal = 0;
         if (itemsListEl) {
           if (items.length === 0) {
             itemsListEl.innerHTML = '<li class="mv-card-meta">No individual items listed on this order record.</li>';
@@ -625,7 +649,8 @@
             itemsListEl.innerHTML = items.map(function (item) {
               var qty = parseInt(item.quantity != null ? item.quantity : item.qty, 10);
               if (!isFinite(qty) || qty < 1) qty = 1;
-              var price = Number(item.price) || 0;
+              var price = resolveItemUnitPrice(item);
+              computedSubtotal += price * qty;
               var title = item.title || 'Untitled Volume';
               var meta = [
                 'Qty ' + qty,
@@ -660,10 +685,11 @@
           }
         }
 
+        var finalSubtotal = computedSubtotal > 0 ? Number(computedSubtotal.toFixed(2)) : parsePrice(order.subtotal);
         var subtotalEl = document.getElementById('confirmed-subtotal');
-        if (subtotalEl) subtotalEl.textContent = formatPrice(order.subtotal);
+        if (subtotalEl) subtotalEl.textContent = formatPrice(finalSubtotal);
 
-        var discountAmount = Number(order.discountAmount) || 0;
+        var discountAmount = parsePrice(order.discountAmount);
         var discountRowEl = document.getElementById('confirmed-discount-row');
         var promoCodeEl = document.getElementById('confirmed-promo-code');
         var discountValEl = document.getElementById('confirmed-discount');
@@ -677,12 +703,13 @@
           }
         }
 
-        var shippingCost = Number(order.shippingCost) || 0;
+        var shippingCost = parsePrice(order.shippingCost);
         var shippingEl = document.getElementById('confirmed-shipping');
         if (shippingEl) shippingEl.textContent = shippingCost === 0 ? 'Free' : formatPrice(shippingCost);
 
+        var finalTotal = Math.max(0, finalSubtotal - discountAmount) + shippingCost;
         var totalEl = document.getElementById('confirmed-total');
-        if (totalEl) totalEl.textContent = formatPrice(order.total);
+        if (totalEl) totalEl.textContent = formatPrice(finalTotal);
       });
     })();
   </script>
