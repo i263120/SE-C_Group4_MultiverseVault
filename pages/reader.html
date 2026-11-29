@@ -380,7 +380,7 @@
   <!-- Reader Page Script -->
   <script>
     (function () {
-      const comicPages = [
+      const DEFAULT_PAGES = [
         {
           image: '../images/reader-panel-1.jpg',
           alt: 'Cloaked young archivist holding an open glowing golden tome inside an arcane midnight-purple stone observatory with floating star maps',
@@ -410,6 +410,213 @@
         }
       ];
 
+      function buildBookPreviewPages(title, meta, cover, pagesText, aiGenerated) {
+        return pagesText.map(function (text, idx) {
+          return {
+            image: cover,
+            alt: title + ' cover illustration',
+            title: title,
+            chapter: meta + ' — Preview Page ' + (idx + 1) + ' of ' + pagesText.length,
+            description: text,
+            aiGenerated: Boolean(aiGenerated)
+          };
+        });
+      }
+
+      const READER_BOOKS = {
+        'astral-vault': DEFAULT_PAGES,
+        /* Books from book-details.html / explore.html */
+        'shadow-king': buildBookPreviewPages(
+          'Shadow King',
+          'Comics · Story & Art by Vault Studios',
+          '../images/comics/comic-01.jpg',
+          [
+            'A dark fantasy epic set in a crumbling empire where a fallen king must reclaim his throne from the shadows.',
+            'When the Shadow King falls, the world falls with him. Stripped of his throne and his memories, King Aldric must journey through the cursed Veillands to uncover the truth behind his betrayal — before the darkness consumes everything he once protected.',
+            'Edition Info: Vault Press · Dark Fantasy · 256 pages (2024). Full illustrated panels are not included in this preview.'
+          ],
+          true
+        ),
+        'crimson-quest': buildBookPreviewPages(
+          'Crimson Quest',
+          'Comics · Story & Art by Arc Collective',
+          '../images/comics/comic-02.jpg',
+          [
+            'A band of unlikely heroes embarks on a blood-soaked quest across a dying world.',
+            'Five strangers. One impossible quest. The Crimson Relic has the power to restore a shattered world — or destroy what little remains. Can this unlikely fellowship survive long enough to find out?',
+            'Edition Info: Arc Press · Epic Fantasy · 220 pages (2024). Full illustrated panels are not included in this preview.'
+          ],
+          true
+        ),
+        'guardians-of-eldoria': buildBookPreviewPages(
+          'Guardians of Eldoria',
+          'Comics · Story by E. Noor · Art by S. Tariq',
+          '../images/comics/comic-03.jpg',
+          [
+            'Ancient guardians awaken to defend a magical realm from an encroaching void.',
+            'Eldoria has stood for a thousand years — but the Void grows stronger with every passing moon. The Guardians, bound by an ancient oath, must rise again even at the cost of their own existence.',
+            'Edition Info: Eldoria Press · Fantasy · 288 pages (2025). Full illustrated panels are not included in this preview.'
+          ],
+          true
+        ),
+        'the-last-realm': buildBookPreviewPages(
+          'The Last Realm',
+          'Comics · Story by R. Malik · Art by T. Hussain',
+          '../images/comics/comic-04.jpg',
+          [
+            'The final kingdom stands alone against an unstoppable tide of darkness.',
+            'Every realm has fallen. Only one remains. When the last king refuses to surrender, he sparks a resistance that will either save humanity — or doom it forever.',
+            'Edition Info: Vault Press · Dark Fantasy · 240 pages (2025). Full illustrated panels are not included in this preview.'
+          ],
+          true
+        ),
+        'moonlight': buildBookPreviewPages(
+          'Moonlight',
+          'Manga · Story & Art by Hana Mori',
+          '../images/manga/manga-01.jpg',
+          [
+            'A poignant slice-of-life fantasy manga about a spirit-seer who finds solace under the silver moon.',
+            'Every night when the moon rises over Kyoto, Aoi can see the forgotten spirits that linger between worlds. Only one quiet lantern-bearer knows her secret — and together they guide lost souls home.',
+            'Edition Info: Moonlit Press · Fantasy / Slice of Life · 192 pages (2024). Full manga chapters are not included in this preview.'
+          ],
+          true
+        ),
+        'crystal-hearts': buildBookPreviewPages(
+          'Crystal Hearts',
+          'Manga · Story & Art by Yuki Sato',
+          '../images/manga/manga-02.jpg',
+          [
+            'Two rival alchemists must bind their fractured crystal hearts to save a floating sky-city.',
+            'When the core crystal of Aeris fractures, rivals Ren and Sora are forced into an impossible partnership. Each spell they cast draws them closer — and closer to sacrificing everything they hold dear.',
+            'Edition Info: Starlight Manga · Romance / Fantasy · 208 pages (2024). Full manga chapters are not included in this preview.'
+          ],
+          true
+        ),
+        'whispering-sky': buildBookPreviewPages(
+          'Whispering Sky',
+          'Manga · Story & Art by Rei Tanaka',
+          '../images/manga/manga-03.jpg',
+          [
+            'Above a sea of endless clouds, a young courier discovers a message written in starlight.',
+            'As a skyship courier, Kaito delivers letters across the cloud-archipelago. One stormy evening, a sealed envelope falls from the upper stratosphere — addressed to someone who vanished a hundred years ago.',
+            'Edition Info: Cloudline Press · Adventure / Mystery · 216 pages (2025). Full manga chapters are not included in this preview.'
+          ],
+          true
+        ),
+        'crimson-moon': buildBookPreviewPages(
+          'Crimson Moon',
+          'Manga · Story & Art by Akira Ozu',
+          '../images/manga/manga-04.jpg',
+          [
+            'Under a blood-red eclipse, an exiled shrine maiden confronts the demon clan that stole her name.',
+            'For ten years, Kaede wandered the ashlands in silence. Now the Crimson Moon rises once more, awakening the ancient seal on her blade and summoning the clan she swore to destroy.',
+            'Edition Info: Obsidian Manga · Action / Supernatural · 232 pages (2025). Full manga chapters are not included in this preview.'
+          ],
+          true
+        ),
+        /* Books from My Library / Wishlist (js/vault-pages.js CATALOG) */
+        'aetheria-vol4': buildBookPreviewPages(
+          'Chronicles of Aetheria, Vol. 4',
+          'Manga · Sora Takahashi · Volume 4 · Celestial Arc',
+          '../images/covers/aetheria-vol4.svg',
+          [
+            'Above the floating spires of Aetheria, the brass astrolabe hummed with a resonance Lyra had not heard since the Fall of the Seventh Moon.',
+            '"If the star-gates reopen tonight," Master Veylin murmured, resting a gloved hand on the gilt railing, "no archive in the multiverse will remain hidden."',
+            'Lyra turned the illuminated vellum page. Beneath the ink, golden constellations shifted in real time—charting a doorway straight into the sunken library.'
+          ],
+          false
+        ),
+        'obsidian-blade': buildBookPreviewPages(
+          'The Obsidian Blade: Sovereign Arc',
+          'Manga · Kenjiro Mori · Deluxe Omnibus',
+          '../images/covers/obsidian-blade.svg',
+          [
+            'Rain hissed against the temple flagstones as Ren unsheathed the blackened steel. Its edge drank the lantern light until only a hairline of gold remained.',
+            '"Three vows forged this blade," his rival called across the courtyard. "Which one are you willing to break tonight?"'
+          ],
+          false
+        ),
+        'starlight-archivist': buildBookPreviewPages(
+          'Starlight Archivist: Astral Tome',
+          'Collector Editions · Elena Vance · Foil Collector\'s Edition',
+          '../images/covers/starlight-archivist.svg',
+          [
+            'Every book in the Astral Vault remembered the voice of whoever first read it aloud. When Elena opened Tome IX, the margin notes whispered back in silver script.',
+            '"Do not catalog the final chapter," the margin warned. "Once named, the realm inside becomes permanent."'
+          ],
+          false
+        ),
+        'neon-valkyrie': buildBookPreviewPages(
+          'Neon Valkyrie #14: Eclipse Protocol',
+          'Comics · Marcus Chen · Issue #14 · Variant Cover',
+          '../images/covers/neon-valkyrie.svg',
+          [
+            'Sixty stories above Sector Nine, Kira\'s hard-light wings flared gold against the violet storm front.',
+            '"Command, the orbital relay isn\'t malfunctioning," she transmitted over encrypted channels. "Someone is rewriting the city\'s skyline from orbit."'
+          ],
+          false
+        ),
+        'crimson-covenant': buildBookPreviewPages(
+          'Crimson Covenant: Blood & Parchment',
+          'Webtoons · Ha-eun Park · Season 1 Complete',
+          '../images/covers/crimson-covenant.svg',
+          [
+            'The wax seal bore two intertwined crescents—the signature of a covenant no noble house dared acknowledge in daylight.',
+            '"Sign before midnight," Lady Seorin said softly, sliding the obsidian quill across the velvet table, "or let the winter court claim your name."'
+          ],
+          false
+        ),
+        'eldritch-sanctum': buildBookPreviewPages(
+          'Eldritch Sanctum: Gilded Grimoire',
+          'Collector Editions · Arjun Mehta · First Printing · Slipcase',
+          '../images/covers/eldritch-sanctum.svg',
+          [
+            'Beyond the brass doors of the Sanctum, staircases folded into impossible geometries while gilded lanterns drifted like patient fireflies.',
+            '"Rules of the third floor," the caretaker recited without looking up from his ledger: "Never read a footnote twice, and never leave a bookmark behind."'
+          ],
+          false
+        ),
+        'echoes-of-hollow': buildBookPreviewPages(
+          'Echoes of the Hollow Realm',
+          'Webtoons · Min-jun Kang · Season 2 · Weekly',
+          '../images/covers/echoes-of-hollow.svg',
+          [
+            'Cyan ripples spread across the cavern lake the moment Ji-ho\'s lantern touched the water\'s surface.',
+            'Below the reflection of the stalactites, an entire sunken cathedral blinked awake.'
+          ],
+          false
+        ),
+        'shadow-cartographer': buildBookPreviewPages(
+          'Shadow Cartographer #01',
+          'Comics · Lyra Solis · Premiere Issue',
+          '../images/covers/shadow-cartographer.svg',
+          [
+            'On ordinary maps, the Meridian Sea ended in polite blank parchment. On Nadia\'s compass, the needle spun downward toward a kingdom beneath the tide.',
+            '"Pack extra ink," her navigator grinned. "We\'re charting territory that hasn\'t existed for four centuries."'
+          ],
+          false
+        )
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedBookId = params.get('book');
+      const comicPages = (requestedBookId && READER_BOOKS[requestedBookId])
+        ? READER_BOOKS[requestedBookId]
+        : (requestedBookId
+          ? [{
+              image: '../images/logo.jpg',
+              alt: 'Multiverse Vault crest',
+              title: 'Book Preview Unavailable',
+              chapter: 'Requested ID: ' + requestedBookId,
+              description: 'No digital reading content is available for "' + requestedBookId + '" yet. Return to Explore or My Library to select another title.',
+              aiGenerated: true
+            }]
+          : DEFAULT_PAGES);
+
+      if (comicPages.length > 0 && comicPages[0].title) {
+        document.title = comicPages[0].title + ' | Digital Reader | Multiverse Vault';
+      }
+
       const imageEl = document.getElementById('reader-image');
       const fallbackEl = document.getElementById('reader-image-fallback');
       const fallbackTextEl = document.getElementById('reader-fallback-text');
@@ -427,8 +634,7 @@
       let currentIndex = 0;
       let transitionTimer = null;
 
-      // Support optional ?page=1..3 query parameter
-      const params = new URLSearchParams(window.location.search);
+      // Support optional ?page=1..N query parameter
       const requestedPage = parseInt(params.get('page'), 10);
       if (!Number.isNaN(requestedPage) && requestedPage >= 1 && requestedPage <= comicPages.length) {
         currentIndex = requestedPage - 1;

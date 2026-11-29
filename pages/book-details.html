@@ -738,6 +738,12 @@
       document.getElementById('bd-physical-price').textContent = book.physicalPrice;
       document.getElementById('bd-digital-price').textContent  = book.digitalPrice;
 
+      /* Read Online link — pass selected book ID to reader.html */
+      var readBtn = document.getElementById('btn-read-online');
+      if (readBtn) {
+        readBtn.href = 'reader.html?book=' + encodeURIComponent(id);
+      }
+
       /* Synopsis tab */
       document.getElementById('bd-synopsis').textContent = book.synopsis;
 
