@@ -777,14 +777,38 @@
     /* =====================================================
        WISHLIST
     ===================================================== */
+    function parseNumericPrice(priceStr) {
+      if (typeof priceStr === 'number') return priceStr;
+      var num = Number(String(priceStr || '').replace(/[^0-9.]/g, ''));
+      return isFinite(num) ? num : 0;
+    }
+
     function addToWishlist(book, id) {
       var wish = JSON.parse(localStorage.getItem('mv_wishlist') || '[]');
-      var alreadyIn = wish.find(function (item) { return item.id === id; });
-      if (!alreadyIn) {
-        wish.push({ id: id, title: book.title, cover: book.cover });
+      var numericPrice = parseNumericPrice(book.physicalPrice);
+      var itemData = {
+        id: id,
+        title: book.title,
+        author: book.storyBy || 'Vault Studios',
+        category: book.categoryLabel || 'Comics',
+        format: 'Physical Edition',
+        edition: (book.details && book.details.genre) ? book.details.genre : '',
+        price: numericPrice,
+        rating: book.rating || 0,
+        cover: book.cover
+      };
+      var existingIdx = wish.findIndex(function (item) {
+        return item && (item.id === id || item === id);
+      });
+      if (existingIdx === -1) {
+        wish.push(itemData);
         localStorage.setItem('mv_wishlist', JSON.stringify(wish));
         showToast('♡  Added to Wishlist!');
       } else {
+        if (!wish[existingIdx].price) {
+          wish[existingIdx] = itemData;
+          localStorage.setItem('mv_wishlist', JSON.stringify(wish));
+        }
         showToast('Already in your Wishlist!');
       }
     }

@@ -225,11 +225,26 @@
       writeStorage(STORAGE_KEYS.WISHLIST, DEFAULT_WISHLIST_IDS.slice());
       return DEFAULT_WISHLIST_IDS.slice();
     }
-    return stored;
+    // Normalize: other pages (new-releases, deals, etc.) may save full objects
+    // instead of plain ID strings. Extract the .id property when present so
+    // the wishlist page can always look up books from the shared CATALOG.
+    var ids = stored.map(function (entry) {
+      return (entry && typeof entry === "object" && entry.id) ? entry.id : entry;
+    }).filter(function (id) {
+      return typeof id === "string" && id.length > 0;
+    });
+    return ids;
   }
 
   function saveWishlistIds(ids) {
-    writeStorage(STORAGE_KEYS.WISHLIST, ids);
+    // Always persist as plain string IDs so both vault-pages.js and
+    // new-releases.js (which may read the same key) stay compatible.
+    var normalized = ids.map(function (entry) {
+      return (entry && typeof entry === "object" && entry.id) ? entry.id : entry;
+    }).filter(function (id) {
+      return typeof id === "string" && id.length > 0;
+    });
+    writeStorage(STORAGE_KEYS.WISHLIST, normalized);
     updateHeaderBadges();
   }
 
@@ -693,8 +708,65 @@
       return "$" + val.toFixed(2);
     }
 
+    // Fallback metadata for titles defined in book-details.html in case an
+    // older localStorage entry only stored { id, title, cover } without price.
+    var DETAILS_FALLBACK = {
+      "shadow-king": { title: "Shadow King", author: "Vault Studios", category: "Comics", price: 1299, rating: 4.7, cover: "../images/comics/comic-01.jpg" },
+      "crimson-quest": { title: "Crimson Quest", author: "Arc Collective", category: "Comics", price: 1199, rating: 4.5, cover: "../images/comics/comic-02.jpg" },
+      "guardians-of-eldoria": { title: "Guardians of Eldoria", author: "E. Noor", category: "Comics", price: 1499, rating: 4.8, cover: "../images/comics/comic-03.jpg" },
+      "the-last-realm": { title: "The Last Realm", author: "R. Malik", category: "Comics", price: 1249, rating: 4.6, cover: "../images/comics/comic-04.jpg" },
+      "moonlight": { title: "Moonlight", author: "Hana Mori", category: "Manga", price: 999, rating: 4.9, cover: "../images/manga/manga-01.jpg" },
+      "crystal-hearts": { title: "Crystal Hearts", author: "Yuki Sato", category: "Manga", price: 1049, rating: 4.7, cover: "../images/manga/manga-02.jpg" },
+      "whispering-sky": { title: "Whispering Sky", author: "Rei Tanaka", category: "Manga", price: 1099, rating: 4.6, cover: "../images/manga/manga-03.jpg" },
+      "crimson-moon": { title: "Crimson Moon", author: "Akira Ozu", category: "Manga", price: 1149, rating: 4.8, cover: "../images/manga/manga-04.jpg" }
+    };
+
     function getWishlistBooks() {
-      return getWishlistIds().map(findBook).filter(Boolean);
+      // Read raw storage so we can handle both plain string IDs (saved by this
+      // page) and full book objects (saved by new-releases.js / deals.js etc.).
+      var raw = readStorage(STORAGE_KEYS.WISHLIST, []);
+      if (!Array.isArray(raw)) return [];
+
+      return raw.map(function (entry) {
+        if (entry && typeof entry === "object" && entry.id) {
+          // Full object saved by another page — try to enrich from CATALOG first,
+          // then fall back to DETAILS_FALLBACK and the stored object itself.
+          var catalogBook = findBook(entry.id);
+          if (catalogBook) return catalogBook;
+          var fallbackBook = DETAILS_FALLBACK[entry.id] || {};
+          // Normalize field names so the renderer can always use .price, .cover, etc.
+          var parsedPrice = typeof entry.price === "number"
+            ? entry.price
+            : Number(String(entry.price || "").replace(/[^0-9.]/g, "")) || 0;
+          if (!parsedPrice && fallbackBook.price) {
+            parsedPrice = fallbackBook.price;
+          }
+          return {
+            id: entry.id,
+            title: entry.title || fallbackBook.title || entry.id,
+            author: entry.author || fallbackBook.author || "Unknown",
+            category: entry.category || fallbackBook.category || "Comics",
+            format: entry.format || "",
+            edition: entry.edition || entry.format || "",
+            price: isFinite(parsedPrice) ? parsedPrice : 0,
+            oldPrice: entry.oldPrice || null,
+            rating: Number(entry.rating) || fallbackBook.rating || 0,
+            stock: entry.stock || "In Stock",
+            dealBadge: entry.dealBadge || null,
+            cover: entry.image || entry.cover || fallbackBook.cover || ""
+          };
+        }
+        // Plain string ID — look up in CATALOG, then DETAILS_FALLBACK.
+        if (typeof entry === "string") {
+          var found = findBook(entry);
+          if (found) return found;
+          var fb = DETAILS_FALLBACK[entry];
+          if (fb) {
+            return Object.assign({ id: entry, format: "", edition: "", oldPrice: null, stock: "In Stock", dealBadge: null }, fb);
+          }
+        }
+        return null;
+      }).filter(Boolean);
     }
 
     function renderSummary(items) {
@@ -778,14 +850,20 @@
     }
 
     function removeFromWishlist(bookId, toastText) {
-      var ids = getWishlistIds();
-      var prev = ids.slice();
-      var next = ids.filter(function (id) { return id !== bookId; });
-      saveWishlistIds(next);
+      // Raw storage can hold either plain string IDs or full objects; filter both.
+      var raw = readStorage(STORAGE_KEYS.WISHLIST, []);
+      var prev = Array.isArray(raw) ? raw.slice() : [];
+      var next = prev.filter(function (entry) {
+        var entryId = (entry && typeof entry === "object") ? entry.id : entry;
+        return entryId !== bookId;
+      });
+      writeStorage(STORAGE_KEYS.WISHLIST, next);
+      updateHeaderBadges();
       renderWishlist();
       var book = findBook(bookId);
       showToast(toastText || ("Removed " + (book ? book.title : "item") + " from Wishlist."), "Undo", function () {
-        saveWishlistIds(prev);
+        writeStorage(STORAGE_KEYS.WISHLIST, prev);
+        updateHeaderBadges();
         renderWishlist();
       });
     }
