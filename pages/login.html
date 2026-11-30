@@ -1,320 +1,1268 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign In | Multiverse Vault</title>
-  <meta name="description" content="Sign in or create your Multiverse Vault account to access your saved reading shelf, wishlist, and order history.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
-  <link rel="stylesheet" href="../css/vault-pages.css">
-  <script src="../js/main.js" defer></script>
-  <script src="../js/vault-pages.js" defer></script>
-</head>
-<body class="mv-body">
-  <header class="mv-header">
-    <div class="mv-container mv-nav-bar">
-      <a class="mv-brand" href="../index.html" aria-label="Multiverse Vault Home">
-        <img class="mv-brand-logo" src="../images/multiverse-vault-logo.svg" alt="Multiverse Vault logo" width="42" height="42">
-        <span class="mv-brand-text">
-          <span class="mv-brand-name">MULTIVERSE VAULT</span>
-          <span class="mv-brand-tagline">READ. COLLECT. BELONG.</span>
-        </span>
-      </a>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Multiverse Vault</title>
+  <meta name="description" content="Sign in to Multiverse Vault to access your saved reading shelf, wishlist, and PKR order history." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    :root {
+      --mv-bg: #0c0719;
+      --mv-bg-glow: #211044;
+      --mv-header-bg: rgba(11, 7, 23, 0.94);
+      --mv-card: rgba(21, 13, 41, 0.95);
+      --mv-input: rgba(10, 6, 20, 0.9);
+      --mv-border: rgba(229, 185, 66, 0.3);
+      --mv-border-strong: rgba(247, 215, 110, 0.65);
+      --mv-gold: #e5b942;
+      --mv-gold-light: #f7d76e;
+      --mv-cream: #f5efe0;
+      --mv-muted: #c7bcd9;
+      --mv-danger: #f07b7f;
+      --mv-success: #5ed4a8;
+      --mv-shadow: 0 24px 60px rgba(3, 1, 10, 0.72);
+    }
 
-      <nav class="mv-nav-desktop" aria-label="Primary navigation">
-        <ul class="mv-nav-group">
-          <li><a class="mv-nav-link" href="../index.html">Home</a></li>
-          <li><a class="mv-nav-link" href="explore.html">Explore</a></li>
-          <li><a class="mv-nav-link" href="new-releases.html">New Releases</a></li>
-          <li><a class="mv-nav-link" href="deals.html">Deals</a></li>
-          <li><a class="mv-nav-link" href="reviews.html">Reviews</a></li>
-          <li><a class="mv-nav-link" href="about.html">About Us</a></li>
-        </ul>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 72% 24%, var(--mv-bg-glow) 0%, #110924 46%, #080412 100%);
+      color: var(--mv-cream);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, input, select { font-family: inherit; }
+
+    .container { width: min(1240px, 92%); margin: 0 auto; }
+
+    /* Shared Landing-Page Header */
+    .mv-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--mv-header-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(229, 185, 66, 0.18);
+    }
+
+    .mv-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.72rem 0;
+    }
+
+    .mv-brand-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+
+    .mv-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .mv-logo-img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .mv-brand-title {
+      display: block;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--mv-gold-light);
+      line-height: 1.15;
+    }
+
+    .mv-brand-tagline {
+      margin: 0;
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mv-cream);
+      opacity: 0.86;
+    }
+
+    .ai-disclaimer {
+      margin: 0.18rem 0 0;
+      font-size: 0.64rem;
+      line-height: 1.2;
+      color: rgba(199, 188, 217, 0.76);
+      font-style: italic;
+    }
+
+    .mv-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    .mv-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .mv-nav a {
+      position: relative;
+      padding: 0.35rem 0.1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--mv-muted);
+      transition: color 0.2s ease;
+    }
+
+    .mv-nav a:hover,
+    .mv-nav a.active {
+      color: var(--mv-gold-light);
+    }
+
+    .mv-nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3px;
+      height: 2px;
+      background: var(--mv-gold-light);
+      border-radius: 2px;
+    }
+
+    .mv-nav-divider {
+      width: 1px;
+      height: 22px;
+      background: rgba(199, 188, 217, 0.25);
+    }
+
+    .mv-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .mv-action-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--mv-muted);
+      padding: 0.3rem 0.1rem;
+      transition: color 0.2s ease;
+    }
+
+    .mv-action-link:hover,
+    .mv-action-link.active {
+      color: var(--mv-gold-light);
+    }
+
+    .mv-cart-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 21px;
+      height: 21px;
+      padding: 0 0.38rem;
+      border-radius: 999px;
+      background: var(--mv-gold-light);
+      color: #120b1e;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .mv-login-btn {
+      padding: 0.42rem 0.95rem;
+      border-radius: 7px;
+      border: 1px solid var(--mv-gold);
+      color: var(--mv-gold-light);
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: rgba(229, 185, 66, 0.08);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .mv-login-btn.active,
+    .mv-login-btn:hover {
+      background: var(--mv-gold-light);
+      color: #120b1e;
+    }
+
+    .mv-mobile-toggle {
+      display: none;
+      background: rgba(25, 16, 48, 0.9);
+      border: 1px solid var(--mv-border);
+      color: var(--mv-gold-light);
+      border-radius: 7px;
+      padding: 0.4rem 0.65rem;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    /* Centered Member Auth Card (matching 26i-3144 paper wireframe) */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 3rem 0 3.75rem;
+    }
+
+    .auth-shell {
+      width: min(560px, 100%);
+      margin: 0 auto;
+    }
+
+    .auth-card {
+      background: var(--mv-card);
+      border: 1.5px solid var(--mv-border-strong);
+      border-radius: 16px;
+      padding: 2.25rem 2.25rem 2rem;
+      box-shadow: var(--mv-shadow);
+    }
+
+    .member-kicker {
+      display: inline-block;
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--mv-border-strong);
+      color: var(--mv-gold-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .auth-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.6rem, 3.2vw, 2.05rem);
+      font-weight: 700;
+      margin: 0 0 0.45rem;
+      letter-spacing: 0.03em;
+      color: var(--mv-cream);
+      line-height: 1.2;
+    }
+
+    .auth-subtitle {
+      margin: 0 0 1.5rem;
+      color: var(--mv-muted);
+      font-size: 0.95rem;
+    }
+
+    .status-banner {
+      display: none;
+      padding: 0.8rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      margin-bottom: 1.1rem;
+    }
+    .status-banner.show { display: block; }
+    .status-banner.success {
+      background: rgba(94, 212, 168, 0.12);
+      border: 1px solid rgba(94, 212, 168, 0.45);
+      color: #b4f4dc;
+    }
+    .status-banner.error {
+      background: rgba(240, 123, 127, 0.12);
+      border: 1px solid rgba(240, 123, 127, 0.45);
+      color: #ffd0d2;
+    }
+
+    .form-group { margin-bottom: 1.1rem; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--mv-cream);
+      margin-bottom: 0.4rem;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.82rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--mv-border);
+      background: var(--mv-input);
+      color: var(--mv-cream);
+      font-size: 0.94rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control.has-toggle { padding-right: 3.6rem; }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--mv-gold-light);
+      box-shadow: 0 0 0 3px rgba(229, 185, 66, 0.16);
+    }
+
+    .toggle-pw-btn {
+      position: absolute;
+      right: 0.9rem;
+      background: transparent;
+      border: none;
+      color: var(--mv-gold-light);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .field-error {
+      color: var(--mv-danger);
+      font-size: 0.78rem;
+      margin-top: 0.28rem;
+      min-height: 0.95rem;
+    }
+
+    .form-helpers {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0.2rem 0 1.2rem;
+      font-size: 0.84rem;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--mv-muted);
+      cursor: pointer;
+    }
+
+    .checkbox-label input { accent-color: var(--mv-gold-light); }
+
+    .text-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--mv-gold-light);
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 0.88rem 1.2rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--mv-gold-light), var(--mv-gold));
+      color: #120b1e;
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(229, 185, 66, 0.3);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 0.76rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid var(--mv-border-strong);
+      background: rgba(229, 185, 66, 0.08);
+      color: var(--mv-gold-light);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .btn-secondary:hover { background: rgba(229, 185, 66, 0.18); }
+
+    .switch-auth-line {
+      text-align: center;
+      margin: 1.25rem 0 0;
+      color: var(--mv-muted);
+      font-size: 0.9rem;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.1rem 0;
+      color: var(--mv-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--mv-border);
+    }
+
+    .forgot-box {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.95rem;
+      border-radius: 12px;
+      background: rgba(10, 6, 20, 0.85);
+      border: 1px solid var(--mv-border);
+    }
+    .forgot-box.show { display: block; }
+
+    .pw-strength {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      margin-top: 0.45rem;
+      overflow: hidden;
+    }
+
+    .pw-strength-bar {
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .auth-view { display: none; }
+    .auth-view.active { display: block; }
+
+    /* Saved Account Profile View (matching annotation "account will be saved and visible") */
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--mv-border);
+      margin-bottom: 1.2rem;
+    }
+
+    .profile-crest {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2b184a, #140b24);
+      border: 1.5px solid var(--mv-gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--mv-gold-light);
+      flex-shrink: 0;
+    }
+
+    .profile-meta h3 {
+      margin: 0;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--mv-gold-light);
+    }
+
+    .profile-meta p {
+      margin: 0.18rem 0 0;
+      font-size: 0.86rem;
+      color: var(--mv-muted);
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-tile {
+      background: rgba(10, 6, 20, 0.8);
+      border: 1px solid var(--mv-border);
+      border-radius: 10px;
+      padding: 0.8rem 0.6rem;
+      text-align: center;
+    }
+
+    .stat-tile strong {
+      display: block;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.1rem;
+      color: var(--mv-gold-light);
+    }
+
+    .stat-tile span {
+      font-size: 0.74rem;
+      color: var(--mv-muted);
+    }
+
+    .profile-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .profile-actions a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.72rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--mv-border);
+      background: rgba(28, 17, 52, 0.85);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--mv-cream);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .profile-actions a:hover {
+      border-color: var(--mv-gold-light);
+      color: var(--mv-gold-light);
+    }
+
+    /* Wireframe Footer: Join Our Vault! | Shop | Account */
+    .mv-footer {
+      border-top: 1px solid var(--mv-border);
+      background: rgba(8, 4, 16, 0.97);
+      padding: 2.3rem 0 1.35rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .footer-col h4 {
+      font-family: 'Cinzel', Georgia, serif;
+      color: var(--mv-gold-light);
+      font-size: 0.98rem;
+      letter-spacing: 0.05em;
+      margin: 0 0 0.75rem;
+    }
+
+    .footer-col p {
+      color: var(--mv-muted);
+      font-size: 0.86rem;
+      margin: 0 0 0.75rem;
+    }
+
+    .footer-newsletter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .footer-newsletter input {
+      flex: 1;
+      min-width: 185px;
+      padding: 0.62rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--mv-border);
+      background: var(--mv-input);
+      color: var(--mv-cream);
+      font-size: 0.86rem;
+    }
+
+    .footer-newsletter button {
+      padding: 0.62rem 1.05rem;
+      border-radius: 999px;
+      border: none;
+      background: var(--mv-gold-light);
+      color: #120b1e;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .footer-msg {
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--mv-success);
+      min-height: 1rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.48rem;
+    }
+
+    .footer-col a {
+      color: var(--mv-muted);
+      font-size: 0.88rem;
+      transition: color 0.2s ease;
+    }
+
+    .footer-col a:hover { color: var(--mv-gold-light); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(229, 185, 66, 0.16);
+      padding-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--mv-muted);
+    }
+
+    @media (max-width: 1020px) {
+      .mv-nav-group {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(11, 7, 23, 0.98);
+        border-bottom: 1px solid var(--mv-border);
+        padding: 1rem 4%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+      }
+      .mv-nav-group.open { display: flex; }
+      .mv-nav { flex-direction: column; align-items: stretch; gap: 0.4rem; }
+      .mv-nav-divider { width: 100%; height: 1px; }
+      .mv-header-actions { flex-wrap: wrap; }
+      .mv-mobile-toggle { display: inline-flex; }
+    }
+
+    @media (max-width: 720px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .profile-stats, .profile-actions { grid-template-columns: 1fr; }
+      .auth-card { padding: 1.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mv-header">
+    <div class="container mv-header-inner">
+      <div class="mv-brand-wrap">
+        <a href="../index.html" class="mv-brand">
+          <img src="../images/multiverse-vault-logo.svg" alt="Multiverse Vault emblem" class="mv-logo-img" />
+          <div>
+            <span class="mv-brand-title">MULTIVERSE VAULT</span>
+            <p class="mv-brand-tagline">Read. Collect. Belong.</p>
+          </div>
+        </a>
+        <p class="ai-disclaimer">This image has been generated by Google Gemini.</p>
+      </div>
+
+      <button class="mv-mobile-toggle" id="mobileNavToggle" type="button" aria-label="Toggle navigation menu">&#9776;</button>
+
+      <div class="mv-nav-group" id="primaryNavGroup">
+        <nav class="mv-nav" aria-label="Primary Navigation">
+          <a href="../index.html">Home</a>
+          <a href="explore.html">Explore</a>
+          <a href="new-releases.html">New Releases</a>
+          <a href="deals.html">Deals</a>
+          <a href="reviews.html">Reviews</a>
+          <a href="about.html">About Us</a>
+        </nav>
 
         <span class="mv-nav-divider" aria-hidden="true"></span>
 
-        <ul class="mv-nav-group">
-          <li><a class="mv-nav-link" href="my-library.html">My Library</a></li>
-          <li>
-            <a class="mv-nav-link" href="wishlist.html">
-              Wishlist
-              <span class="mv-nav-badge mv-nav-badge--subtle" data-wishlist-count>4</span>
-            </a>
-          </li>
-          <li>
-            <a class="mv-nav-link" href="cart.html">
-              Cart
-              <span class="mv-nav-badge" data-cart-count>0</span>
-            </a>
-          </li>
-          <li><a class="mv-login-btn is-active" href="login.html" aria-current="page">Login</a></li>
-        </ul>
-      </nav>
-
-      <button type="button" class="mv-menu-toggle" id="mvMenuToggle" aria-expanded="false" aria-controls="mvMobileDrawer" aria-label="Toggle navigation menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-
-    <div class="mv-mobile-drawer" id="mvMobileDrawer">
-      <ul class="mv-mobile-links">
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="explore.html">Explore</a></li>
-        <li><a href="new-releases.html">New Releases</a></li>
-        <li><a href="deals.html">Deals</a></li>
-        <li><a href="reviews.html">Reviews</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li class="mv-mobile-divider" aria-hidden="true"></li>
-        <li><a href="my-library.html">My Library</a></li>
-        <li><a href="wishlist.html">Wishlist <span class="mv-nav-badge mv-nav-badge--subtle" data-wishlist-count>4</span></a></li>
-        <li><a href="cart.html">Cart <span class="mv-nav-badge" data-cart-count>0</span></a></li>
-        <li><a class="is-active" href="login.html" aria-current="page">Login</a></li>
-      </ul>
+        <div class="mv-header-actions">
+          <a href="my-library.html" class="mv-action-link">My Library</a>
+          <a href="wishlist.html" class="mv-action-link" aria-label="Wishlist">
+            &#9825; Wishlist <span class="mv-cart-badge" id="navWishlistCount">0</span>
+          </a>
+          <a href="cart.html" class="mv-action-link" aria-label="Shopping Cart">
+            Cart <span class="mv-cart-badge" id="navCartCount">0</span>
+          </a>
+          <a href="login.html" class="mv-login-btn active" id="navAccountLink">Login</a>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main class="mv-main">
-    <section class="mv-auth-section" aria-label="Member Sign In Portal">
-      <div class="mv-container mv-auth-grid">
-        <div>
-          <span class="mv-pill-badge">READ. COLLECT. BELONG. · MEMBER PORTAL</span>
-          <h1 class="mv-hero-title">Unlock Your Sanctuary Across Every Realm.</h1>
-          <p class="mv-hero-subtitle">
-            Sign in to Multiverse Vault to sync your unlocked digital chapters, keep track of collector’s editions
-            in your wishlist, and manage physical book deliveries from one place.
-          </p>
+  <main>
+    <div class="container">
+      <div class="auth-shell">
+        <section class="auth-card" aria-label="Multiverse Vault Member Authentication">
+          <div id="authBanner" class="status-banner" role="alert"></div>
 
-          <div class="mv-auth-perks" aria-label="Vault membership benefits">
-            <div class="mv-perk-card">
-              <span class="mv-perk-icon" aria-hidden="true">✦</span>
-              <div>
-                <h2 class="mv-perk-title">Synced Reading Shelf</h2>
-                <p class="mv-perk-desc">Pick up any comic issue, manga volume, or webtoon chapter exactly where you paused.</p>
+          <!-- Sign In View (matches paper wireframe) -->
+          <div id="signInView" class="auth-view active">
+            <span class="member-kicker">Multiverse Vault Member</span>
+            <h1 class="auth-title">Welcome Back, Reader</h1>
+            <p class="auth-subtitle">Sign in to access your saved reading shelf, wishlist and order history.</p>
+
+            <form id="loginForm" novalidate>
+              <div class="form-group">
+                <label for="loginEmail">Email Address:</label>
+                <input type="text" id="loginEmail" class="form-control" placeholder="reader@domain.com" autocomplete="username" required />
+                <div class="field-error" id="loginEmailError"></div>
               </div>
-            </div>
 
-            <div class="mv-perk-card">
-              <span class="mv-perk-icon" aria-hidden="true">♡</span>
-              <div>
-                <h2 class="mv-perk-title">Wishlist &amp; Price Drop Alerts</h2>
-                <p class="mv-perk-desc">Bookmark limited print runs and claim vault deals before collector stock runs out.</p>
-              </div>
-            </div>
-
-            <div class="mv-perk-card">
-              <span class="mv-perk-icon" aria-hidden="true">◈</span>
-              <div>
-                <h2 class="mv-perk-title">Order History &amp; Early Drops</h2>
-                <p class="mv-perk-desc">Track shipments for hardcover editions and unlock member-exclusive pre-orders.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="mv-hero-frame-outer">
-          <div class="mv-hero-frame-inner" id="authPortalCard">
-            <div class="mv-auth-tabs" id="authTabsWrap" role="tablist" aria-label="Authentication mode">
-              <button type="button" class="mv-auth-tab is-active" id="tabSignIn" role="tab" aria-selected="true" aria-controls="signInPane">Sign In</button>
-              <button type="button" class="mv-auth-tab" id="tabSignUp" role="tab" aria-selected="false" aria-controls="signUpPane">Create Account</button>
-            </div>
-
-            <!-- Sign In Pane -->
-            <div id="signInPane" role="tabpanel" aria-labelledby="tabSignIn">
-              <span class="mv-eyebrow">Multiverse Vault Member</span>
-              <h2 class="mv-auth-title">Welcome Back, Reader</h2>
-              <p class="mv-auth-subtitle">Sign in to access your saved reading shelf, wishlist and order history.</p>
-
-              <form class="mv-auth-form" id="loginForm" novalidate>
-                <div class="mv-field">
-                  <label class="mv-label" for="loginEmail">Email Address</label>
-                  <input type="email" id="loginEmail" class="mv-input mv-input--auth" placeholder="reader@domain.com" autocomplete="email" required>
+              <div class="form-group">
+                <label for="loginPassword">Password:</label>
+                <div class="input-wrap">
+                  <input type="password" id="loginPassword" class="form-control has-toggle" placeholder="Enter your password" autocomplete="current-password" required />
+                  <button type="button" class="toggle-pw-btn" data-target="loginPassword" aria-label="Toggle password visibility">&#128065; Show</button>
                 </div>
-
-                <div class="mv-field">
-                  <label class="mv-label" for="loginPassword">Password</label>
-                  <div class="mv-password-wrap">
-                    <input type="password" id="loginPassword" class="mv-input mv-input--auth" placeholder="Enter your password" autocomplete="current-password" required>
-                    <button type="button" class="mv-eye-btn" data-toggle-password="loginPassword" aria-label="Show password" aria-pressed="false">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                        <circle cx="12" cy="12" r="3"></circle>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="mv-auth-row">
-                  <label class="mv-checkbox-label">
-                    <input type="checkbox" id="rememberMe" checked>
-                    <span>Keep me signed in</span>
-                  </label>
-                  <button type="button" class="mv-link-btn" id="forgotPasswordToggle" aria-expanded="false" aria-controls="forgotResetBox">Forgot password?</button>
-                </div>
-
-                <p class="mv-form-feedback" id="loginFeedback" aria-live="polite"></p>
-
-                <button type="submit" class="mv-btn mv-btn-primary">Log In →</button>
-              </form>
-
-              <div class="mv-reset-box mv-is-hidden" id="forgotResetBox">
-                <span class="mv-eyebrow">Password Recovery</span>
-                <form id="forgotResetForm" novalidate style="display:grid; gap:10px;">
-                  <label class="mv-sr-only" for="resetEmail">Recovery email address</label>
-                  <input type="email" id="resetEmail" class="mv-input" placeholder="Enter your account email">
-                  <button type="submit" class="mv-btn mv-btn-secondary mv-btn-sm">Send Reset Link</button>
-                </form>
-                <p class="mv-form-feedback" id="resetFeedback" aria-live="polite"></p>
+                <div class="field-error" id="loginPasswordError"></div>
               </div>
 
-              <p class="mv-auth-switch">
-                New to Multiverse Vault?
-                <button type="button" class="mv-link-btn" data-switch-auth="register">Create an Account</button>
+              <div class="form-helpers">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="rememberMe" checked />
+                  <span>Remember my account</span>
+                </label>
+                <button type="button" class="text-link-btn" id="toggleForgotBtn">Forgot password?</button>
+              </div>
+
+              <button type="submit" class="btn-primary">Log In</button>
+            </form>
+
+            <div class="divider">or</div>
+            <button type="button" class="btn-secondary" id="demoLoginBtn">
+              Demo Sign In (Raja Murtaza Ali)
+            </button>
+
+            <div class="forgot-box" id="forgotBox">
+              <p style="margin: 0 0 0.55rem; font-size: 0.85rem; color: var(--mv-cream);">
+                Enter your email to receive a simulated Vault password reset scroll:
               </p>
-            </div>
-
-            <!-- Create Account Pane -->
-            <div id="signUpPane" class="mv-is-hidden" role="tabpanel" aria-labelledby="tabSignUp">
-              <span class="mv-eyebrow">Join the Sanctuary</span>
-              <h2 class="mv-auth-title">Create Your Vault Account</h2>
-              <p class="mv-auth-subtitle">Build your physical library, unlock digital chapters, and save favorites across realms.</p>
-
-              <form class="mv-auth-form" id="registerForm" novalidate>
-                <div class="mv-field">
-                  <label class="mv-label" for="regName">Reader Name</label>
-                  <input type="text" id="regName" class="mv-input mv-input--auth" placeholder="Enter your full name" autocomplete="name" required>
-                </div>
-
-                <div class="mv-field">
-                  <label class="mv-label" for="regEmail">Email Address</label>
-                  <input type="email" id="regEmail" class="mv-input mv-input--auth" placeholder="reader@domain.com" autocomplete="email" required>
-                </div>
-
-                <div class="mv-field">
-                  <label class="mv-label" for="regPassword">Password</label>
-                  <div class="mv-password-wrap">
-                    <input type="password" id="regPassword" class="mv-input mv-input--auth" placeholder="At least 6 characters" autocomplete="new-password" required>
-                    <button type="button" class="mv-eye-btn" data-toggle-password="regPassword" aria-label="Show password" aria-pressed="false">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                        <circle cx="12" cy="12" r="3"></circle>
-                      </svg>
-                    </button>
-                  </div>
-                  <div class="mv-strength-bar" aria-hidden="true">
-                    <span class="mv-strength-seg" data-strength-seg></span>
-                    <span class="mv-strength-seg" data-strength-seg></span>
-                    <span class="mv-strength-seg" data-strength-seg></span>
-                  </div>
-                  <span class="mv-strength-label" id="passwordStrengthLabel">Use at least 6 characters</span>
-                </div>
-
-                <div class="mv-field">
-                  <label class="mv-label" for="regConfirm">Confirm Password</label>
-                  <div class="mv-password-wrap">
-                    <input type="password" id="regConfirm" class="mv-input mv-input--auth" placeholder="Re-enter your password" autocomplete="new-password" required>
-                    <button type="button" class="mv-eye-btn" data-toggle-password="regConfirm" aria-label="Show confirm password" aria-pressed="false">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                        <circle cx="12" cy="12" r="3"></circle>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-
-                <p class="mv-form-feedback" id="registerFeedback" aria-live="polite"></p>
-
-                <button type="submit" class="mv-btn mv-btn-primary">Create Account →</button>
+              <form id="forgotForm" novalidate style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <input type="email" id="forgotEmail" class="form-control" placeholder="reader@domain.com" style="flex: 1; min-width: 180px;" required />
+                <button type="submit" class="btn-secondary" style="width: auto; padding: 0.68rem 1rem;">Send Reset</button>
               </form>
-
-              <p class="mv-auth-switch">
-                Already a Vault member?
-                <button type="button" class="mv-link-btn" data-switch-auth="login">Sign In</button>
-              </p>
+              <div class="field-error" id="forgotError"></div>
             </div>
 
-            <!-- Signed-in Member Pane -->
-            <div id="memberActivePane" class="mv-member-panel mv-is-hidden">
-              <div class="mv-member-badge">
-                <span aria-hidden="true">✓</span>
-                <span>Vault Session Active</span>
-              </div>
-              <div>
-                <span class="mv-eyebrow">Signed In As</span>
-                <h2 class="mv-auth-title" id="memberDisplayName">Vault Reader</h2>
-                <p class="mv-auth-subtitle" id="memberDisplayEmail" style="margin-bottom:0;">reader@domain.com</p>
-              </div>
-              <div style="display:grid; gap:10px; margin-top:6px;">
-                <a class="mv-btn mv-btn-primary" href="my-library.html">Go to My Library →</a>
-                <a class="mv-btn mv-btn-secondary" href="wishlist.html">Open Saved Wishlist</a>
-                <button type="button" class="mv-btn mv-btn-secondary" id="memberSignOutBtn">Sign Out</button>
-              </div>
-            </div>
+            <p class="switch-auth-line">
+              New to Multiverse Vault?
+              <button type="button" class="text-link-btn" id="showRegisterBtn">Create an Account</button>
+            </p>
           </div>
-        </div>
+
+          <!-- Create Account View -->
+          <div id="registerView" class="auth-view">
+            <span class="member-kicker">Multiverse Vault Member</span>
+            <h1 class="auth-title">Create an Account</h1>
+            <p class="auth-subtitle">Join the Vault to save your wishlist, read online, and track orders in PKR.</p>
+
+            <form id="registerForm" novalidate>
+              <div class="form-group">
+                <label for="regName">Full Name:</label>
+                <input type="text" id="regName" class="form-control" placeholder="Raja Murtaza Ali" autocomplete="name" required />
+                <div class="field-error" id="regNameError"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="regEmail">Email Address:</label>
+                <input type="email" id="regEmail" class="form-control" placeholder="reader@domain.com" autocomplete="email" required />
+                <div class="field-error" id="regEmailError"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="regRealm">Favorite Reading Realm:</label>
+                <select id="regRealm" class="form-control">
+                  <option value="Comics & Graphic Novels">Comics &amp; Graphic Novels</option>
+                  <option value="Manga Volumes">Manga Volumes</option>
+                  <option value="Webtoons & Novels">Webtoons &amp; Novels</option>
+                  <option value="Collector Lorebooks">Collector Lorebooks</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="regPassword">Password:</label>
+                <div class="input-wrap">
+                  <input type="password" id="regPassword" class="form-control has-toggle" placeholder="Minimum 6 characters" autocomplete="new-password" required />
+                  <button type="button" class="toggle-pw-btn" data-target="regPassword">&#128065; Show</button>
+                </div>
+                <div class="pw-strength"><div class="pw-strength-bar" id="pwStrengthBar"></div></div>
+                <div class="field-error" id="regPasswordError"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="regConfirm">Confirm Password:</label>
+                <div class="input-wrap">
+                  <input type="password" id="regConfirm" class="form-control has-toggle" placeholder="Re-enter your password" autocomplete="new-password" required />
+                  <button type="button" class="toggle-pw-btn" data-target="regConfirm">&#128065; Show</button>
+                </div>
+                <div class="field-error" id="regConfirmError"></div>
+              </div>
+
+              <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+
+            <p class="switch-auth-line">
+              Already a Vault Member?
+              <button type="button" class="text-link-btn" id="showSignInBtn">Log In</button>
+            </p>
+          </div>
+
+          <!-- Saved & Visible Account View -->
+          <div id="profileView" class="auth-view" aria-live="polite">
+            <span class="member-kicker">Vault Account Saved &amp; Active</span>
+            <div class="profile-header">
+              <div class="profile-crest" id="profileInitials">RM</div>
+              <div class="profile-meta">
+                <h3 id="profileName">Collector</h3>
+                <p id="profileEmail">reader@domain.com</p>
+                <p id="profileRealm" style="color: var(--mv-gold-light); font-weight: 600;">Comics &amp; Graphic Novels</p>
+              </div>
+            </div>
+
+            <div class="profile-stats">
+              <div class="stat-tile">
+                <strong id="profileWishlistCount">0</strong>
+                <span>Wishlist Items</span>
+              </div>
+              <div class="stat-tile">
+                <strong id="profileLibraryCount">0</strong>
+                <span>Library Volumes</span>
+              </div>
+              <div class="stat-tile">
+                <strong id="profileWishlistValue">PKR 0</strong>
+                <span>Wishlist Value</span>
+              </div>
+            </div>
+
+            <div class="profile-actions">
+              <a href="my-library.html">My Library &rarr;</a>
+              <a href="wishlist.html">Your Wishlist &rarr;</a>
+              <a href="cart.html">View Cart &rarr;</a>
+              <a href="explore.html">Explore Catalog &rarr;</a>
+            </div>
+
+            <button type="button" class="btn-secondary" id="signOutBtn">Sign Out</button>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   </main>
 
-  <div class="mv-toast" id="mvToast" role="status" aria-live="polite"></div>
-
   <footer class="mv-footer">
-    <div class="mv-container">
-      <div class="mv-footer-grid">
-        <div class="mv-footer-brand-col">
-          <a class="mv-brand" href="../index.html">
-            <img class="mv-brand-logo" src="../images/multiverse-vault-logo.svg" alt="Multiverse Vault logo" width="38" height="38">
-            <span class="mv-brand-text">
-              <span class="mv-brand-name">MULTIVERSE VAULT</span>
-              <span class="mv-brand-tagline">READ. COLLECT. BELONG.</span>
-            </span>
-          </a>
-          <p class="mv-footer-desc">
-            Join our vault for early collector drops, digital chapter dispatches, and member-only discounts across fantasy comics and manga.
-          </p>
-          <form class="mv-newsletter-form" id="mvNewsletterForm" novalidate>
-            <label class="mv-sr-only" for="mvNewsletterEmail">Email address</label>
-            <input type="email" id="mvNewsletterEmail" class="mv-input" placeholder="you@gmail.com" required>
-            <button type="submit" class="mv-btn mv-btn-primary mv-btn-sm">Join Our Vault</button>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>JOIN OUR VAULT!</h4>
+          <p>Read. Collect. Belong. Get updates on new comics, manga volumes, and PKR collector drops.</p>
+          <form class="footer-newsletter" id="footerNewsletterForm" novalidate>
+            <input type="email" id="newsletterEmail" placeholder="you@gmail.com" aria-label="Email Address for Vault newsletter" required />
+            <button type="submit">Join</button>
           </form>
-          <p class="mv-newsletter-msg" id="mvNewsletterMsg" aria-live="polite"></p>
+          <div class="footer-msg" id="newsletterMsg"></div>
         </div>
 
-        <div>
-          <h3 class="mv-footer-heading">Shop</h3>
-          <ul class="mv-footer-links">
-            <li><a href="explore.html">Explore Catalogue</a></li>
-            <li><a href="new-releases.html">New Releases</a></li>
-            <li><a href="deals.html">Vault Deals</a></li>
+        <div class="footer-col">
+          <h4>SHOP</h4>
+          <ul>
+            <li><a href="explore.html">Catalogue</a></li>
             <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="contact.html">Help</a></li>
             <li><a href="about.html">About Us</a></li>
           </ul>
         </div>
 
-        <div>
-          <h3 class="mv-footer-heading">Account</h3>
-          <ul class="mv-footer-links">
-            <li><a href="login.html">Log In / Sign Up</a></li>
+        <div class="footer-col">
+          <h4>ACCOUNT</h4>
+          <ul>
+            <li><a href="login.html">Log In</a></li>
             <li><a href="my-library.html">My Library</a></li>
-            <li><a href="cart.html">Shopping Cart</a></li>
-            <li><a href="reader.html">Digital Reader</a></li>
-            <li><a href="contact.html">Help &amp; Support</a></li>
+            <li><a href="cart.html">Cart</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="mv-footer-bottom">
-        <span>&copy; 2026 Multiverse Vault. All rights reserved.</span>
-        <span>Read. Collect. Belong.</span>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Multiverse Vault &mdash; All prices in Pakistani Rupees (PKR).</span>
+        <span>Branch 26i-3144 &bull; Raja Murtaza Ali</span>
       </div>
     </div>
   </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEYS = {
+        user: 'mv_user',
+        accounts: 'mv_accounts',
+        wishlist: 'mv_wishlist',
+        library: 'mv_library',
+        cart: 'mv_cart'
+      };
+
+      const FALLBACK_PRICES = {
+        'astral-sovereign': 2950,
+        'obsidian-vault': 3450,
+        'torii-eclipse': 2600,
+        'ashen-pagoda': 2400,
+        'celestial-herbarium': 4800,
+        'clockwork-citadel': 2750,
+        'crimson-atlas': 4200,
+        'eclipse-ronin': 2500,
+        'jade-kitsune': 2650,
+        'nebula-alchemist': 3100,
+        'riftwalker-omnibus': 5900,
+        'whispering-grimoire': 2850
+      };
+
+      function safeReadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function safeWriteJSON(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          /* ignore */
+        }
+      }
+
+      function formatPKR(amount) {
+        return 'PKR ' + (Number(amount) || 0).toLocaleString('en-PK');
+      }
+
+      function getWishlistItems() {
+        const saved = safeReadJSON(STORAGE_KEYS.wishlist, null);
+        if (Array.isArray(saved)) return saved;
+        return [
+          { id: 'astral-sovereign', price: 2950 },
+          { id: 'torii-eclipse', price: 2600 },
+          { id: 'celestial-herbarium', price: 4800 },
+          { id: 'riftwalker-omnibus', price: 5900 },
+          { id: 'clockwork-citadel', price: 2750 }
+        ];
+      }
+
+      function getLibraryItems() {
+        const saved = safeReadJSON(STORAGE_KEYS.library, null);
+        if (Array.isArray(saved)) return saved;
+        return [
+          { id: 'obsidian-vault', price: 3450 },
+          { id: 'eclipse-ronin', price: 2500 },
+          { id: 'jade-kitsune', price: 2650 },
+          { id: 'nebula-alchemist', price: 3100 }
+        ];
+      }
+
+      function getCartCount() {
+        const cart = safeReadJSON(STORAGE_KEYS.cart, safeReadJSON('cart', []));
+        if (!Array.isArray(cart)) return 0;
+        return cart.reduce((sum, item) => sum + (Number(item.qty || item.quantity) || 1), 0);
+      }
+
+      function updateHeaderBadges() {
+        document.getElementById('navWishlistCount').textContent = String(getWishlistItems().length);
+        document.getElementById('navCartCount').textContent = String(getCartCount());
+        const user = safeReadJSON(STORAGE_KEYS.user, null);
+        document.getElementById('navAccountLink').textContent =
+          user && user.name ? user.name.split(' ')[0] : 'Login';
+      }
+
+      const banner = document.getElementById('authBanner');
+      function showBanner(type, message) {
+        banner.className = 'status-banner show ' + type;
+        banner.textContent = message;
+      }
+
+      function clearBanner() {
+        banner.className = 'status-banner';
+        banner.textContent = '';
+      }
+
+      function setView(viewId) {
+        document.querySelectorAll('.auth-view').forEach((v) => v.classList.remove('active'));
+        const el = document.getElementById(viewId);
+        if (el) el.classList.add('active');
+      }
+
+      function renderAuthState() {
+        const user = safeReadJSON(STORAGE_KEYS.user, null);
+        if (user && user.name) {
+          const initials = user.name
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map((p) => p[0].toUpperCase())
+            .join('');
+          document.getElementById('profileInitials').textContent = initials || 'MV';
+          document.getElementById('profileName').textContent = user.name;
+          document.getElementById('profileEmail').textContent = user.email;
+          document.getElementById('profileRealm').textContent = user.realm || 'Comics & Graphic Novels';
+
+          const wish = getWishlistItems();
+          const lib = getLibraryItems();
+          const wishValue = wish.reduce((sum, item) => {
+            const p = Number(item.price) || FALLBACK_PRICES[item.id] || 2500;
+            return sum + p;
+          }, 0);
+          document.getElementById('profileWishlistCount').textContent = String(wish.length);
+          document.getElementById('profileLibraryCount').textContent = String(lib.length);
+          document.getElementById('profileWishlistValue').textContent = formatPKR(wishValue);
+          setView('profileView');
+        } else {
+          setView('signInView');
+        }
+        updateHeaderBadges();
+      }
+
+      // Mobile drawer
+      const mobileToggle = document.getElementById('mobileNavToggle');
+      const primaryNavGroup = document.getElementById('primaryNavGroup');
+      if (mobileToggle && primaryNavGroup) {
+        mobileToggle.addEventListener('click', () => primaryNavGroup.classList.toggle('open'));
+      }
+
+      // Switch between Sign In & Create Account
+      document.getElementById('showRegisterBtn').addEventListener('click', () => {
+        clearBanner();
+        setView('registerView');
+      });
+
+      document.getElementById('showSignInBtn').addEventListener('click', () => {
+        clearBanner();
+        setView('signInView');
+      });
+
+      // Eye toggles
+      document.querySelectorAll('.toggle-pw-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById(btn.dataset.target);
+          if (!input) return;
+          const isPw = input.type === 'password';
+          input.type = isPw ? 'text' : 'password';
+          btn.innerHTML = isPw ? '&#128065; Hide' : '&#128065; Show';
+        });
+      });
+
+      // Password strength meter
+      const regPwInput = document.getElementById('regPassword');
+      const strengthBar = document.getElementById('pwStrengthBar');
+      regPwInput.addEventListener('input', () => {
+        const val = regPwInput.value;
+        let score = 0;
+        if (val.length >= 6) score += 35;
+        if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score += 25;
+        if (/\d/.test(val)) score += 20;
+        if (/[^A-Za-z0-9]/.test(val)) score += 20;
+        strengthBar.style.width = score + '%';
+        strengthBar.style.background =
+          score >= 75 ? '#5ed4a8' : score >= 45 ? '#f7d76e' : '#f07b7f';
+      });
+
+      // Forgot password
+      document.getElementById('toggleForgotBtn').addEventListener('click', () => {
+        document.getElementById('forgotBox').classList.toggle('show');
+      });
+
+      document.getElementById('forgotForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('forgotEmail').value.trim();
+        const err = document.getElementById('forgotError');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          err.textContent = 'Please enter a valid email address.';
+          return;
+        }
+        err.textContent = '';
+        showBanner('success', 'Password reset scroll sent to ' + email + '.');
+        e.target.reset();
+      });
+
+      // Login submission
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearBanner();
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        const emailErr = document.getElementById('loginEmailError');
+        const pwErr = document.getElementById('loginPasswordError');
+        let valid = true;
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length < 3) {
+          emailErr.textContent = 'Please enter a valid email address or username.';
+          valid = false;
+        } else {
+          emailErr.textContent = '';
+        }
+
+        if (password.length < 6) {
+          pwErr.textContent = 'Password must be at least 6 characters.';
+          valid = false;
+        } else {
+          pwErr.textContent = '';
+        }
+
+        if (!valid) return;
+
+        const accounts = safeReadJSON(STORAGE_KEYS.accounts, []);
+        const matched = accounts.find((acc) => acc.email.toLowerCase() === email.toLowerCase());
+        if (matched && matched.password !== password) {
+          pwErr.textContent = 'Incorrect password for this account.';
+          showBanner('error', 'The password entered did not match your saved Vault account.');
+          return;
+        }
+
+        const loggedUser = matched
+          ? { name: matched.name, email: matched.email, realm: matched.realm, loggedInAt: new Date().toISOString() }
+          : {
+              name: email.includes('@') ? email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) : email,
+              email: email.includes('@') ? email : email + '@multiversevault.pk',
+              realm: 'Comics & Graphic Novels',
+              loggedInAt: new Date().toISOString()
+            };
+
+        safeWriteJSON(STORAGE_KEYS.user, loggedUser);
+        showBanner('success', 'Account saved and active! Welcome back, ' + loggedUser.name + '.');
+        renderAuthState();
+      });
+
+      // Demo login
+      document.getElementById('demoLoginBtn').addEventListener('click', () => {
+        const demoUser = {
+          name: 'Raja Murtaza Ali',
+          email: 'raja.murtaza@multiversevault.pk',
+          realm: 'Comics & Manga Volumes',
+          loggedInAt: new Date().toISOString()
+        };
+        safeWriteJSON(STORAGE_KEYS.user, demoUser);
+        showBanner('success', 'Signed in as Demo Collector: Raja Murtaza Ali.');
+        renderAuthState();
+      });
+
+      // Create Account
+      document.getElementById('registerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearBanner();
+        const name = document.getElementById('regName').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const realm = document.getElementById('regRealm').value;
+        const password = document.getElementById('regPassword').value;
+        const confirm = document.getElementById('regConfirm').value;
+
+        const nameErr = document.getElementById('regNameError');
+        const emailErr = document.getElementById('regEmailError');
+        const pwErr = document.getElementById('regPasswordError');
+        const confErr = document.getElementById('regConfirmError');
+        let valid = true;
+
+        if (name.length < 2) {
+          nameErr.textContent = 'Please enter your full name.';
+          valid = false;
+        } else {
+          nameErr.textContent = '';
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          emailErr.textContent = 'Please enter a valid email address.';
+          valid = false;
+        } else {
+          emailErr.textContent = '';
+        }
+
+        if (password.length < 6) {
+          pwErr.textContent = 'Password must be at least 6 characters.';
+          valid = false;
+        } else {
+          pwErr.textContent = '';
+        }
+
+        if (confirm !== password) {
+          confErr.textContent = 'Passwords do not match.';
+          valid = false;
+        } else {
+          confErr.textContent = '';
+        }
+
+        if (!valid) return;
+
+        const accounts = safeReadJSON(STORAGE_KEYS.accounts, []).filter(
+          (acc) => acc.email.toLowerCase() !== email.toLowerCase()
+        );
+        accounts.push({ name, email, realm, password });
+        safeWriteJSON(STORAGE_KEYS.accounts, accounts);
+        safeWriteJSON(STORAGE_KEYS.user, {
+          name,
+          email,
+          realm,
+          loggedInAt: new Date().toISOString()
+        });
+
+        e.target.reset();
+        strengthBar.style.width = '0%';
+        showBanner('success', 'Account created and saved! Welcome to Multiverse Vault, ' + name + '.');
+        renderAuthState();
+      });
+
+      // Sign out
+      document.getElementById('signOutBtn').addEventListener('click', () => {
+        try {
+          localStorage.removeItem(STORAGE_KEYS.user);
+        } catch (err) {
+          /* ignore */
+        }
+        showBanner('success', 'Signed out of Multiverse Vault.');
+        renderAuthState();
+      });
+
+      // Footer Newsletter
+      document.getElementById('footerNewsletterForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('newsletterEmail').value.trim();
+        const msg = document.getElementById('newsletterMsg');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          msg.style.color = '#f07b7f';
+          msg.textContent = 'Please enter a valid email address.';
+          return;
+        }
+        msg.style.color = '#5ed4a8';
+        msg.textContent = 'Subscribed ' + email + ' to Vault releases!';
+        e.target.reset();
+      });
+
+      renderAuthState();
+    })();
+  </script>
 </body>
 </html>
